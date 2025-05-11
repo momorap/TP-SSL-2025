@@ -1,4 +1,4 @@
-#include "studio2.c"
+#include "studio2.h"
 
 int main(void)
 {
