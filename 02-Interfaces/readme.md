@@ -1,4 +1,4 @@
-# Trabajo 01 - Fases de Traduccion y Errores
+# Trabajo 02 - Interfaces
 
 ## Tareas:
 1) Escribir el Makefile.
