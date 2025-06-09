@@ -33,7 +33,7 @@
 - Nombre: Lucas Felipe
 
 - Usuario GitHub: mviotti1
-- Legajo: ---
+- Legajo: 220.900-7
 - Apellido: Viotti
 - Nombre: Mateo
 ```
