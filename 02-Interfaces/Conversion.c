@@ -5,5 +5,5 @@ double Celsius(double f){
 }
 
 double Fahrenheit(double c){
-    return c * (9.0 / 5.0) + 32;
+    return c * (9.0 / 5.0) + 32.0;
 }
