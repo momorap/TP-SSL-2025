@@ -1,0 +1,24 @@
+digraph SinComentarios { 
+    rankdir = LR;
+    nodesep = 0.3;
+    ranksep = 1.8;
+    node [shape = "circle"]
+    
+        "+a" -> "+a"[label= "No /, *, '', '"]
+        "+a" -> b [label = "/"]
+        b -> "+a" [label = "No /, *"]
+        b -> c [label = "/"]
+        c -> c [label = "No \\n"]
+        c -> "+a" [label = "\\n"]
+        b -> d [label = "*"]
+        d -> d [label = "No *"]
+        d -> e [label = "*"]
+        e -> d [label = "No /"]
+        e -> "+a" [label = "/"]
+        "+a" -> f [label = "''"]
+        f -> f [label = "No ''"]
+        f -> "+a" [label = "''"]
+        "+a" -> g [label = "'"]
+        g -> g [label = "No '"]
+        g -> "+a" [label = "'"]
+}
