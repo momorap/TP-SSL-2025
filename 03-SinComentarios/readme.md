@@ -48,13 +48,13 @@ Formalización:
 
 M = (Q, Σ, T, q𞁜, F)
 
-- Q  = {}
+- Q  = {fuera, cadena, caracter, escapeCadena, escapeChar, casiComentario, unaLinea, multiLinea, casiFinMulti}
 
 - q𞁜 = 
 
-- Σᵢ = {}
+- Σᵢ = { Σ-{ , " , / ,  }
 
-- Σ𞁜 = {}
+- Σₒ = {}
 
 - F  = {}
 
