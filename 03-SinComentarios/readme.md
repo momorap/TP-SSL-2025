@@ -44,28 +44,53 @@ implementaciones, y para que ejecute las pruebas.
 
 ### Especificación de la máquina de estado:
 
-Formalización:
-
-M = (Q, Σ, T, q𞁜, F)
+M = (Q, q₀, Σᵢ, Σ₀, T) [5-upla]
 
 - Q  = {fuera, cadena, caracter, escapeCadena, escapeChar, casiComentario, unaLinea, multiLinea, casiFinMulti}
 
-- q𞁜 = 
+- q₀ = fuera 
 
-- Σᵢ = { Σ-{ , " , / ,  }
+- Σᵢ = ASCII
 
-- Σₒ = {}
+- Σ₀ = {Escribir Caracter, Escribir Espacio, Guardar en Buffer, Escribir con Buffer, -}
 
-- F  = {}
+- T  : Transiciones
 
-- T  = {}
+- TT : Tabla de Transiciones de la forma Q x Σᵢ -> Q
 
+- TA : Tabla de Acciones de la forma Q x Σᵢ -> Σ₀
+
+| TT             | '          | "          | /              | *            | \            | \n         | Σᵢ - {", ', \, /, \n, *} |
+|----------------|------------|------------|----------------|--------------|--------------|------------|--------------------------|
+| fuera          | caracter   | cadena     | casiComentario | fuera        | fuera        | fuera      | fuera                    |
+| cadena         | cadena     | fuera      | cadena         | cadena       | escapeCadena | cadena     | cadena                   |
+| caracter       | fuera      | caracter   | caracter       | caracter     | escapeChar   | caracter   | caracter                 |
+| escapeCadena   | cadena     | cadena     | cadena         | cadena       | cadena       | cadena     | cadena                   |
+| escapeChar     | caracter   | caracter   | caracter       | caracter     | caracter     | caracter   | caracter                 |
+| casiComentario | fuera      | fuera      | unaLinea       | multiLinea   | fuera        | fuera      | fuera                    |
+| unaLinea       | unaLinea   | unaLinea   | unaLinea       | unaLinea     | unaLinea     | fuera      | unaLinea                 |
+| multiLinea     | multiLinea | multiLinea | multiLinea     | casiFinMulti | multiLinea   | multiLinea | multiLinea               |
+| casiFinMulti   | multiLinea | multiLinea | fuera          | multiLinea   | multiLinea   | multiLinea | multiLinea               |
+
+
+| TA             | '                   | "                   | /                 | *                 | \                   | \n                  | Σᵢ - {", ', \, /, \n, *} |
+|----------------|---------------------|---------------------|-------------------|-------------------|---------------------|---------------------|--------------------------|
+| fuera          | Escribir Caracter   | Escribir Caracter   | Guardar en Buffer | Escribir Caracter | Escribir Caracter   | Escribir Caracter   | Escribir Caracter        |
+| cadena         | Escribir Caracter   | Escribir Caracter   | Escribir Caracter | Escribir Caracter | Escribir Caracter   | Escribir Caracter   | Escribir Caracter        |
+| caracter       | Escribir Caracter   | Escribir Caracter   | Escribir Caracter | Escribir Caracter | Escribir Caracter   | Escribir Caracter   | Escribir Caracter        |
+| escapeCadena   | Escribir Caracter   | Escribir Caracter   | Escribir Caracter | Escribir Caracter | Escribir Caracter   | Escribir Caracter   | Escribir Caracter        |
+| escapeChar     | Escribir Caracter   | Escribir Caracter   | Escribir Caracter | Escribir Caracter | Escribir Caracter   | Escribir Caracter   | Escribir Caracter        |
+| casiComentario | Escribir con Buffer | Escribir con Buffer | -                 | -                 | Escribir con Buffer | Escribir con Buffer | Escribir con Buffer      |
+| unaLinea       | -                   | -                   | -                 | -                 | -                   | Escribir Espacio    | -                        |
+| multiLinea     | -                   | -                   | -                 | -                 | -                   | -                   | -                        |
+| casiFinMulti   | -                   | -                   | Escribir Espacio  | -                 | -                   | -                   | -                        |
 
 ## Productos
 ```
 03-SinComentarios
+|-- Makefile
 |-- readme.md
 |-- RemoveComments.gv
-|-- RemoveComments.c
-`-- Makefile
+|-- RemoveComments1.c
+`-- RemoveComments2.c
 ```
