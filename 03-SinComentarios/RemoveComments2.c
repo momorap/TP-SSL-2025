@@ -14,10 +14,10 @@ typedef enum {
 } Estado;
 
 typedef enum {
-    escribirCaracter,  // Escribir caracter
-    escribirEspacio,   // Escribir espacio
-    escribirConBarra,  // Escribir con barra
-    hacerNada,         // No hacer nada
+    escribirCaracter,
+    escribirEspacio,
+    escribirConBarra,
+    hacerNada,
     N_ACCIONES         // Cantidad de acciones
 } Accion;
 
@@ -85,14 +85,13 @@ void ejecutar_accion(Accion accion, int c) {
             putchar(c);
             break;
         case hacerNada:
-            // No hace nada
             break;
         default:
             break;
     }
 }
 
-int main(void) {
+int main() {
     Estado estado = fuera;
     int c;
 
