@@ -2,9 +2,11 @@
 
 int main() {
     int c = 0;
-
+    
     fuera:
         switch (c = getchar()){
+            case EOF:
+                goto fin;
             case '\'':
                 putchar(c);
                 goto caracter;
@@ -29,6 +31,8 @@ int main() {
 
     caracter:
         switch (c = getchar()){
+            case EOF:
+                goto fin;
             case '\'':
                 putchar(c);
                 goto fuera;
@@ -54,6 +58,8 @@ int main() {
 
     escapeChar:
         switch (c = getchar()){
+            case EOF:
+                goto fin;
             case '\'':
                 putchar(c);
                 goto caracter;
@@ -79,6 +85,8 @@ int main() {
 
     cadena:
         switch (c = getchar()){
+            case EOF:
+                goto fin;
             case '\'':
                 putchar(c);
                 goto cadena;
@@ -104,6 +112,8 @@ int main() {
     
     escapeCadena:
         switch (c = getchar()){
+            case EOF:
+                goto fin;
             case '\'':
                 putchar(c);
                 goto cadena;
@@ -129,6 +139,8 @@ int main() {
 
     casiComentario:
         switch (c = getchar()){
+            case EOF:
+                goto fin;
             case '\'':
                 putchar('/');
                 putchar(c);
@@ -158,6 +170,8 @@ int main() {
 
     unaLinea:
         switch (c = getchar()){
+            case EOF:
+                goto fin;
             case '\'':
                 goto unaLinea;
             case '\"':
@@ -177,6 +191,8 @@ int main() {
      
     multiLinea:
         switch (c = getchar()){
+            case EOF:
+                goto fin;
             case '\'':
                 goto multiLinea;
             case '\"':
@@ -195,6 +211,8 @@ int main() {
 
     casiFinMulti:
         switch(c = getchar()){
+            case EOF:
+                goto fin;
             case '\'':
                 goto multiLinea;
             case '\"':
@@ -211,5 +229,6 @@ int main() {
             default:
                 goto multiLinea;
         }
+    fin:
     return 0;
 }
