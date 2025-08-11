@@ -86,9 +86,29 @@ M = (Q, q₀, Σᵢ, Σ₀, T) [5-upla]
 | multiLinea     | hacerNada           | hacerNada           | hacerNada         | hacerNada         | hacerNada           | hacerNada           | hacerNada                |
 | casiFinMulti   | hacerNada           | hacerNada           | escribirEspacio   | hacerNada         | hacerNada           | hacerNada           | hacerNada                |
 
-### Implementaciones
+### Implementaciones:
 
 #### Implementación 1: Goto
+En la implementacion 1, se utiliza la estructura goto para navegar los estados a través de etiquetas. Subsecuentemente, se utiliza la estructura switch para representar los eventos que ocurren una vez se está dentro de un estado.
+Las transiciones toman la definicion formal  
+#### <p align="center">T : Qᵢ x Σᵢ -> Q₀ x Σ₀</p>  
+Estas están representadas a través del conjunto de la etiqueta como el estado inicial Qᵢ, el `case` como el evento Σᵢ, las sentencias correspondientes a la acción Σ₀ y el `goto` como el estado de salida Q₀.
+En el código:
+
+```c
+Qᵢ:
+    switch(c=getchar()){
+        case Σᵢ:
+            Σ₀;
+            goto Q₀;
+        ...
+    }
+```
+El funcionamiento de la implementacion 1 es el siguiente: Se comienza en el estado **q₀ = afuera**, dentro de cada **estado** se lee un caracter, con el cual se entra a una estructura de `switch` que determina que **transcición** debe ejecutarse, lo cual consiste de una o más sentencias como la **accion** seguidas de un `goto` que permite saltar hacia el siguiente **estado** que corresponda a través de sus respectiva etiqueta.
+
+Respecto a esta implementación, ocurre una importante salvedad. Cuando la función `getchar()` devuelve EOF, se debe terminar el proceso de lectura del programa para evitar una iteración indefinida, pero como las lecturas ocurren dentro de cada estado, y como tal EOF puede aparecer dentro de cualquier estado, se tuvieron que agregar varios `case EOF: break;` que permiten salir de los estados para eventualmente llegar al `return` que finaliza el programa. Se quiere dejar en claro que no consideramos EOF como parte de Σᵢ, pues es un resultado de la implementacion práctica en C de la funcion de lectura, no un posible caracter a leer.
+
+De este arreglo surge una excepcion, el caso donde el archivo termina en el estado casiComentario. En este caso, no se agregó un `case EOF: break;` para evitar perder la escritura del caracter `/` que corresponde. Esto lleva a que el archivo de salida de este escenario concluya con la secuencia `/EOF`, usualmente con EOF representado con un caracter de reemplazo `/�`. Se decidió que esta excepcion es aceptable ante la alternativa de aplicar acciones en un `case EOF:`, pues EOF no es un evento y no corresponde a una transición con acciones, o rediseñar la ME entera para tener en cuenta el EOF.
 
 
 #### Implementación 2: Tablas
@@ -100,6 +120,11 @@ Para esto se utilizan dos matrices:
 - TA (Tabla de Acciones): tiene la misma estructura que TT, pero en lugar del próximo estado, cada celda tiene la acción que se debe ejecutar al leer ese símbolo en ese estado.
 
 Funciona de la siguiente manera: por cada caracter leído, primero se determina a qué tipo de símbolo pertenece, luego se busca en la TA la acción a realizar, se ejecuta, y finalmente se actualiza el estado usando la TT. Esto se repite hasta que no haya más caracteres para leer.
+
+### Benchmarks
+
+
+
 
 ## Productos
 ```
