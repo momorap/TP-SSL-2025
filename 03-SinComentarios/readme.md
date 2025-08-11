@@ -86,22 +86,23 @@ M = (Q, q₀, Σᵢ, Σ₀, T) [5-upla]
 | multiLinea     | hacerNada           | hacerNada           | hacerNada         | hacerNada         | hacerNada           | hacerNada           | hacerNada                |
 | casiFinMulti   | hacerNada           | hacerNada           | escribirEspacio   | hacerNada         | hacerNada           | hacerNada           | hacerNada                |
 
-## Implementaciones
+### Implementaciones
 
-1 Goto
-
-
-2 Tablas
+#### Implementación 1: Goto
 
 
+#### Implementación 2: Tablas
 
 
 ## Productos
 ```
 03-SinComentarios
+|-- benchmark.c
 |-- Makefile
 |-- readme.md
 |-- RemoveComments.gv
 |-- RemoveComments1.c
-`-- RemoveComments2.c
+|-- RemoveComments2.c
+|-- salidaDeTest.c
+`-- test.c
 ```
