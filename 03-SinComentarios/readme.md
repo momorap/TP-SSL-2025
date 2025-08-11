@@ -76,15 +76,24 @@ M = (Q, q₀, Σᵢ, Σ₀, T) [5-upla]
 
 | TA             | '                   | "                   | /                 | *                 | \                   | \n                  | Σᵢ - {", ', \, /, \n, *} |
 |----------------|---------------------|---------------------|-------------------|-------------------|---------------------|---------------------|--------------------------|
-| fuera          | escribirCaracter    | escribirCaracter    | hacerNada 	 | escribirCaracter  | escribirCaracter    | escribirCaracter    | escribirCaracter         |
+| fuera          | escribirCaracter    | escribirCaracter    | hacerNada 	     | escribirCaracter  | escribirCaracter    | escribirCaracter    | escribirCaracter         |
 | cadena         | escribirCaracter    | escribirCaracter    | escribirCaracter  | escribirCaracter  | escribirCaracter    | escribirCaracter    | escribirCaracter         |
 | caracter       | escribirCaracter    | escribirCaracter    | escribirCaracter  | escribirCaracter  | escribirCaracter    | escribirCaracter    | escribirCaracter         |
 | escapeCadena   | escribirCaracter    | escribirCaracter    | escribirCaracter  | escribirCaracter  | escribirCaracter    | escribirCaracter    | escribirCaracter         |
 | escapeChar     | escribirCaracter    | escribirCaracter    | escribirCaracter  | escribirCaracter  | escribirCaracter    | escribirCaracter    | escribirCaracter         |
-| casiComentario | escribirConBarra    | escribirConBarra    | hacerNada         | hacerNada         | escribirConBarra    | escribirConBarra	 | escribirConBarra	    |
-| unaLinea       | hacerNada           | hacerNada           | hacerNada         | hacerNada         | hacerNada           | escribirEspacio     | hacerNada                |
+| casiComentario | escribirConBarra    | escribirConBarra    | hacerNada         | hacerNada         | escribirConBarra    | escribirConBarra	 | escribirConBarra	        |
+| unaLinea       | hacerNada           | hacerNada           | hacerNada         | hacerNada         | hacerNada           | escribirCaracter    | hacerNada                |
 | multiLinea     | hacerNada           | hacerNada           | hacerNada         | hacerNada         | hacerNada           | hacerNada           | hacerNada                |
 | casiFinMulti   | hacerNada           | hacerNada           | escribirEspacio   | hacerNada         | hacerNada           | hacerNada           | hacerNada                |
+
+## Implementaciones
+
+1 Goto
+
+
+2 Tablas
+
+
 
 
 ## Productos
