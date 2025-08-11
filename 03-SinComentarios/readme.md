@@ -52,7 +52,7 @@ M = (Q, q₀, Σᵢ, Σ₀, T) [5-upla]
 
 - Σᵢ = ASCII
 
-- Σ₀ = {Escribir Caracter, Escribir Espacio, Guardar en Buffer, Escribir con Buffer, -}
+- Σ₀ = {escribirCaracter, escribirEspacio, escribirConBarra, hacerNada}
 
 - T  : Transiciones
 
@@ -67,23 +67,25 @@ M = (Q, q₀, Σᵢ, Σ₀, T) [5-upla]
 | caracter       | fuera      | caracter   | caracter       | caracter     | escapeChar   | caracter   | caracter                 |
 | escapeCadena   | cadena     | cadena     | cadena         | cadena       | cadena       | cadena     | cadena                   |
 | escapeChar     | caracter   | caracter   | caracter       | caracter     | caracter     | caracter   | caracter                 |
-| casiComentario | fuera      | fuera      | unaLinea       | multiLinea   | fuera        | fuera      | fuera                    |
+| casiComentario | caracter   | cadena     | unaLinea       | multiLinea   | fuera        | fuera      | fuera                    |
 | unaLinea       | unaLinea   | unaLinea   | unaLinea       | unaLinea     | unaLinea     | fuera      | unaLinea                 |
 | multiLinea     | multiLinea | multiLinea | multiLinea     | casiFinMulti | multiLinea   | multiLinea | multiLinea               |
 | casiFinMulti   | multiLinea | multiLinea | fuera          | multiLinea   | multiLinea   | multiLinea | multiLinea               |
 
 
+
 | TA             | '                   | "                   | /                 | *                 | \                   | \n                  | Σᵢ - {", ', \, /, \n, *} |
 |----------------|---------------------|---------------------|-------------------|-------------------|---------------------|---------------------|--------------------------|
-| fuera          | Escribir Caracter   | Escribir Caracter   | Guardar en Buffer | Escribir Caracter | Escribir Caracter   | Escribir Caracter   | Escribir Caracter        |
-| cadena         | Escribir Caracter   | Escribir Caracter   | Escribir Caracter | Escribir Caracter | Escribir Caracter   | Escribir Caracter   | Escribir Caracter        |
-| caracter       | Escribir Caracter   | Escribir Caracter   | Escribir Caracter | Escribir Caracter | Escribir Caracter   | Escribir Caracter   | Escribir Caracter        |
-| escapeCadena   | Escribir Caracter   | Escribir Caracter   | Escribir Caracter | Escribir Caracter | Escribir Caracter   | Escribir Caracter   | Escribir Caracter        |
-| escapeChar     | Escribir Caracter   | Escribir Caracter   | Escribir Caracter | Escribir Caracter | Escribir Caracter   | Escribir Caracter   | Escribir Caracter        |
-| casiComentario | Escribir con Buffer | Escribir con Buffer | -                 | -                 | Escribir con Buffer | Escribir con Buffer | Escribir con Buffer      |
-| unaLinea       | -                   | -                   | -                 | -                 | -                   | Escribir Espacio    | -                        |
-| multiLinea     | -                   | -                   | -                 | -                 | -                   | -                   | -                        |
-| casiFinMulti   | -                   | -                   | Escribir Espacio  | -                 | -                   | -                   | -                        |
+| fuera          | escribirCaracter    | escribirCaracter    | hacerNada 	 | escribirCaracter  | escribirCaracter    | escribirCaracter    | escribirCaracter         |
+| cadena         | escribirCaracter    | escribirCaracter    | escribirCaracter  | escribirCaracter  | escribirCaracter    | escribirCaracter    | escribirCaracter         |
+| caracter       | escribirCaracter    | escribirCaracter    | escribirCaracter  | escribirCaracter  | escribirCaracter    | escribirCaracter    | escribirCaracter         |
+| escapeCadena   | escribirCaracter    | escribirCaracter    | escribirCaracter  | escribirCaracter  | escribirCaracter    | escribirCaracter    | escribirCaracter         |
+| escapeChar     | escribirCaracter    | escribirCaracter    | escribirCaracter  | escribirCaracter  | escribirCaracter    | escribirCaracter    | escribirCaracter         |
+| casiComentario | escribirConBarra    | escribirConBarra    | hacerNada         | hacerNada         | escribirConBarra    | escribirConBarra	 | escribirConBarra	    |
+| unaLinea       | hacerNada           | hacerNada           | hacerNada         | hacerNada         | hacerNada           | escribirEspacio     | hacerNada                |
+| multiLinea     | hacerNada           | hacerNada           | hacerNada         | hacerNada         | hacerNada           | hacerNada           | hacerNada                |
+| casiFinMulti   | hacerNada           | hacerNada           | hacerNada         | hacerNada         | hacerNada           | hacerNada           | hacerNada                |
+
 
 ## Productos
 ```
