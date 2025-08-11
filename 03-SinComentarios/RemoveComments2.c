@@ -14,9 +14,9 @@ typedef enum {
 } Estado;
 
 typedef enum {
-    escribirCaracter,  // Escribir Caracter
-    escribirEspacio,   // Escribir Espacio
-    escribirConBarra,  // Escribir con Buffer
+    escribirCaracter,  // Escribir caracter
+    escribirEspacio,   // Escribir espacio
+    escribirConBarra,  // Escribir con barra
     hacerNada,         // No hacer nada
     N_ACCIONES         // Cantidad de acciones
 } Accion;
@@ -71,8 +71,6 @@ Accion TA[N_ESTADOS][N_CLASES] = {
     {hacerNada,          hacerNada,          hacerNada,        hacerNada,        hacerNada,          hacerNada,          hacerNada},         // multiLinea
     {hacerNada,          hacerNada,          escribirEspacio,  hacerNada,        hacerNada,          hacerNada,          hacerNada}          // casiFinMulti
 };
-
-int buffer_char = 0; // para guardar en buffer
 
 void ejecutar_accion(Accion accion, int c) {
     switch (accion) {
