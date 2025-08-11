@@ -92,7 +92,14 @@ M = (Q, q₀, Σᵢ, Σ₀, T) [5-upla]
 
 
 #### Implementación 2: Tablas
+En esta implementación, el estado actual se guarda en una variable, pero las transiciones se manejan a través de tablas.
+Para esto se utilizan dos matrices:
 
+- TT (Tabla de Transiciones): cada fila representa un estado de la ME y cada columna un tipo de símbolo de entrada. El valor que tiene cada celda indica a qué estado se pasa.
+
+- TA (Tabla de Acciones): tiene la misma estructura que TT, pero en lugar del próximo estado, cada celda tiene la acción que se debe ejecutar al leer ese símbolo en ese estado.
+
+Funciona de la siguiente manera: por cada caracter leído, primero se determina a qué tipo de símbolo pertenece, luego se busca en la TA la acción a realizar, se ejecuta, y finalmente se actualiza el estado usando la TT. Esto se repite hasta que no haya más caracteres para leer.
 
 ## Productos
 ```
