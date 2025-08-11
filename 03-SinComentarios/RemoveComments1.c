@@ -157,7 +157,17 @@ int main() {
     
 
     unaLinea:
-        switch(c = getchar()){
+        switch (c = getchar()){
+            case '\'':
+                goto unaLinea;
+            case '\"':
+                goto unaLinea;
+            case '/':
+                goto unaLinea;
+            case '*':
+                goto unaLinea;
+            case '\\':
+                goto unaLinea;
             case '\n':
                 putchar(c);
                 goto fuera;
@@ -166,22 +176,40 @@ int main() {
         }
      
     multiLinea:
-        switch(c = getchar()){
+        switch (c = getchar()){
+            case '\'':
+                goto multiLinea;
+            case '\"':
+                goto multiLinea;
+            case '/':
+                goto multiLinea;
             case '*':
                 goto casiFinMulti;
+            case '\\':
+                goto multiLinea;
+            case '\n':
+                goto multiLinea;
             default:
                 goto multiLinea;
         }
 
     casiFinMulti:
         switch(c = getchar()){
+            case '\'':
+                goto multiLinea;
+            case '\"':
+                goto multiLinea;
             case '/':
                 putchar(' ');
                 goto fuera;
+            case '*':
+                goto multiLinea;
+            case '\\':
+                goto multiLinea;
+            case '\n':
+                goto multiLinea;
             default:
                 goto multiLinea;
         }
-
-
     return 0;
 }
