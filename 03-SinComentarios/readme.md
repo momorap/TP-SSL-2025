@@ -86,29 +86,46 @@ M = (Q, q₀, Σᵢ, Σ₀, T) [5-upla]
 | multiLinea     | hacerNada           | hacerNada           | hacerNada         | hacerNada         | hacerNada           | hacerNada           | hacerNada                |
 | casiFinMulti   | hacerNada           | hacerNada           | escribirEspacio   | hacerNada         | hacerNada           | hacerNada           | hacerNada                |
 
+#### Estados
+- fuera: se encuentra dentro de ninguna estructura de c.
+- cadena: se está dentro de una cadena.
+- escapeCadena: comienza una secuencia de escape dentro de una cadena.
+- caracter: se está dentro de un caracter.
+- escapeChar: cominenza una secuencia de escape dentro de un caracter.
+- casiComentario: se está por entrar a un comentario luego de haber recibido una `/`, sin embargo puede volver al flujo normal de caracteres.
+- unaLinea: se está en un comentario de una línea.
+- multiLinea: se está en un comentraro multi línea.
+- casiFinMulti: cuando se recibe un `*` estando dentro de un comentario multi línea, lo cual puede implicar la salida o no del comentario multi línea.
+
+#### Consideraciones
+- Tuvimos en cuenta que todas las secuencias de escape se trabajan de la misma forma, por ello la ME no diferencia entre, por ejemplo, hexadecimal y octales, pues la medida práctica siempre será la de escribir el caracter que le sigue a la `\`.
+- La ME no contempla un estado final, esto fue charlado y permitido en clase.
+- En la transición del estado "unaLinea" a "fuera" se denota como no se llevó a cabo un reemplazo estándar del comentario de una línea con un espacio, sino que se decidió escribir el caracter `\n` de salto de línea que concluye el comentario de una línea.
+
 ### Implementaciones:
 
 #### Implementación 1: Goto
-En la implementacion 1, se utiliza la estructura goto para navegar los estados a través de etiquetas. Subsecuentemente, se utiliza la estructura switch para representar los eventos que ocurren una vez se está dentro de un estado.
-Las transiciones toman la definicion formal  
-#### <p align="center">T : Qᵢ x Σᵢ -> Q₀ x Σ₀</p>  
-Estas están representadas a través del conjunto de la etiqueta como el estado inicial Qᵢ, el `case` como el evento Σᵢ, las sentencias correspondientes a la acción Σ₀ y el `goto` como el estado de salida Q₀.
+En la implementación 1, se utiliza la estructura goto para navegar los estados a través de etiquetas. Subsecuentemente, se utiliza la estructura switch para representar los eventos que ocurren una vez se está dentro de un estado.
+Las transiciones toman la definicion formal
+
+<p align="center">T : Q x Σᵢ -> Q x Σ₀</p>
+
+Estas están representadas a través del conjunto de la etiqueta como el estado inicial Q, el `case` como el evento Σᵢ, las sentencias correspondientes a la acción Σ₀ y el `goto` como el estado de salida Q.
 En el código:
 
 ```c
-Qᵢ:
+Q:
     switch(c=getchar()){
         case Σᵢ:
             Σ₀;
-            goto Q₀;
+            goto Q;
         ...
     }
 ```
-El funcionamiento de la implementacion 1 es el siguiente: Se comienza en el estado **q₀ = afuera**, dentro de cada **estado** se lee un caracter, con el cual se entra a una estructura de `switch` que determina que **transcición** debe ejecutarse, lo cual consiste de una o más sentencias como la **accion** seguidas de un `goto` que permite saltar hacia el siguiente **estado** que corresponda a través de sus respectiva etiqueta.
 
-Respecto a esta implementación, ocurre una importante salvedad. Cuando la función `getchar()` devuelve EOF, se debe terminar el proceso de lectura del programa para evitar una iteración indefinida, pero como las lecturas ocurren dentro de cada estado, y como tal EOF puede aparecer dentro de cualquier estado, se tuvieron que agregar varios `case EOF: break;` que permiten salir de los estados para eventualmente llegar al `return` que finaliza el programa. Se quiere dejar en claro que no consideramos EOF como parte de Σᵢ, pues es un resultado de la implementacion práctica en C de la funcion de lectura, no un posible caracter a leer.
+El funcionamiento de la implementación 1 es el siguiente: Se comienza en el estado **q₀ = afuera**, dentro de cada **estado** se lee un caracter, con el cual se entra a una estructura de `switch` que determina que **transcición** debe ejecutarse, lo cual consiste de una o más sentencias como la **acción** seguidas de un `goto` que permite saltar hacia el siguiente **estado** que corresponda a través de sus respectiva etiqueta.
 
-De este arreglo surge una excepcion, el caso donde el archivo termina en el estado casiComentario. En este caso, no se agregó un `case EOF: break;` para evitar perder la escritura del caracter `/` que corresponde. Esto lleva a que el archivo de salida de este escenario concluya con la secuencia `/EOF`, usualmente con EOF representado con un caracter de reemplazo `/�`. Se decidió que esta excepcion es aceptable ante la alternativa de aplicar acciones en un `case EOF:`, pues EOF no es un evento y no corresponde a una transición con acciones, o rediseñar la ME entera para tener en cuenta el EOF.
+Respecto a esta implementación, ocurre una importante salvedad. Cuando la función `getchar()` devuelve EOF, se debe terminar el proceso de lectura del programa para evitar una iteración indefinida, pero como las lecturas ocurren dentro de cada estado, y como tal EOF puede aparecer dentro de cualquier estado, se tuvieron que agregar varios `case EOF: return 0;` que permiten finalizar el programa. Se quiere dejar en claro que no consideramos EOF como parte de Σᵢ, pues es un resultado de la implementacion práctica en C de la funcion de lectura, no un posible caracter a leer.
 
 
 #### Implementación 2: Tablas
@@ -119,22 +136,45 @@ Para esto se utilizan dos matrices:
 
 - TA (Tabla de Acciones): tiene la misma estructura que TT, pero en lugar del próximo estado, cada celda tiene la acción que se debe ejecutar al leer ese símbolo en ese estado.
 
+> Se utilizaron `typedef` y `enum` para aportar mayor expresividad al código y evitar el uso de “números mágicos”. De esta forma, al acceder a las tablas no se emplean valores numéricos poco descriptivos, sino nombres simbólicos claros que indican que a las tablas se acceden mediante el estado actual y la clase del carácter leído.
+
 Funciona de la siguiente manera: por cada caracter leído, primero se determina a qué tipo de símbolo pertenece, luego se busca en la TA la acción a realizar, se ejecuta, y finalmente se actualiza el estado usando la TT. Esto se repite hasta que no haya más caracteres para leer.
 
 ### Benchmarks
 
+A través de los comandos:
+```
+time ./RemoveComments1 < benchmark.c > salidaBenchmark1.c
+time ./RemoveComments2 < benchmark.c > salidaBenchmark2.c
+```
 
+Se logró obtener los tiempos de ejecución de ambas implementaciones. Los benchmarks se corrieron en tres computadoras distintas y los resultados en tiempo real fueron los siguientes:
+
+```
+// PC 1
+0.006s para RemoveComments1
+0.004s para RemoveComments2
+
+// PC 2
+0.002s para RemoveComments1
+0.008s para RemoveComments2
+
+// PC 3
+0.01s para RemoveComments1
+0.01s para RemoveComments2
+```
+
+A partir de estos datos uno no puede afirmar con seguridad la superioridad de una de las implementaciones sobre la otra, pero podemos extraer la conclusión que dependerá de la computadora que corra los programas.
 
 
 ## Productos
 ```
 03-SinComentarios
-|-- benchmark.c
 |-- Makefile
-|-- readme.md
 |-- RemoveComments.gv
 |-- RemoveComments1.c
 |-- RemoveComments2.c
-|-- salidaDeTest.c
+|-- benchmark.c
+|-- readme.md
 `-- test.c
 ```
