@@ -6,7 +6,7 @@ int main() {
     fuera:
         switch (c = getchar()){
             case EOF:
-                break;
+                return 0; 
             case '\'':
                 putchar(c);
                 goto caracter;
@@ -32,7 +32,7 @@ int main() {
     caracter:
         switch (c = getchar()){
             case EOF:
-                break;
+                return 0;
             case '\'':
                 putchar(c);
                 goto fuera;
@@ -59,7 +59,7 @@ int main() {
     escapeChar:
         switch (c = getchar()){
             case EOF:
-                break;
+                return 0;
             case '\'':
                 putchar(c);
                 goto caracter;
@@ -86,7 +86,7 @@ int main() {
     cadena:
         switch (c = getchar()){
             case EOF:
-                break;
+                return 0;
             case '\'':
                 putchar(c);
                 goto cadena;
@@ -113,7 +113,7 @@ int main() {
     escapeCadena:
         switch (c = getchar()){
             case EOF:
-                break;
+                return 0;
             case '\'':
                 putchar(c);
                 goto cadena;
@@ -169,7 +169,7 @@ int main() {
     unaLinea:
         switch (c = getchar()){
             case EOF:
-                break;
+                return 0;
             case '\'':
                 goto unaLinea;
             case '\"':
@@ -190,7 +190,7 @@ int main() {
     multiLinea:
         switch (c = getchar()){
             case EOF:
-                break;
+                return 0;
             case '\'':
                 goto multiLinea;
             case '\"':
@@ -210,7 +210,7 @@ int main() {
     casiFinMulti:
         switch(c = getchar()){
             case EOF:
-                break;
+                return 0;
             case '\'':
                 goto multiLinea;
             case '\"':
