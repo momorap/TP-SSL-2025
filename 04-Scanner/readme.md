@@ -1,1 +1,68 @@
-Trabajo Práctico N°4: Scanner
+# Trabajo Práctico N°4: Scanner
+
+## Consigna
+
+El objetivo del trabajo es construir un analizador léxico (scanner) capaz de detectar y categorizar correctamente tokens que lea en declaraciones del lenguaje C.
+El scanner trabaja sobre el nivel léxico, identificando y separando los lexemas/tokens necesarios para el análisis posterior.
+
+## Consideraciones
+Para simplificar el trabajo, las especificaciones e implementación del scanner no tendran en cuenta los siguientes aspectos del lenguaje C:
+
+✓ Sufijos de literales numericos (Ej: 10L, 10U, 10ULL, etc)
+
+✓ Expresiones. Esto como consecuencia también remueve inicializaciones y operadores como +, ++, -, etc.
+
+✓ Calificadores de tipo (const, volatile, restrict, _Atomic)
+
+✓ Structs, unions y typedef para los tipos de datos
+
+
+## Resolución
+
+### Especificación
+
+
+#### Autómata finito
+
+#### Lenguaje natural
+
+#### RegEx
+```regex
+identificador     --> ([a-zA-z_][a-zA-z_\d]*)
+literal numérico  --> (\d+)
+operadores        --> ([\(\)\[\]\*])
+punctuators       --> (;)
+```
+
+#### Gramática
+```
+identificador:
+            comienzoIdentificador
+            identificador continuaIdentificador
+
+comienzoIdentificador:
+            letra
+
+continuaIdentificador:
+            digito
+            letra
+
+literalNumerico:
+            digito
+            literalNumerico
+
+operador: uno de
+            ( ) [ ] *
+
+punctuator:
+            ;
+
+letra: uno de
+            _ a b c d e f g h i j k l m
+              n o p q r s t u v w x y z
+              A B C D E F G H I J K L M
+              N O P Q R S T U V W X Y Z
+
+digito: uno de
+            0 1 2 3 4 5 6 7 8 9
+```

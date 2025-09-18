@@ -1,0 +1,1 @@
+//archivo dummy testeo que scannerTest.c se come
