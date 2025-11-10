@@ -24,32 +24,52 @@ Para simplificar el trabajo, las especificaciones e implementación del scanner 
 
 #### Autómata finito
 
+M = (Q, q₀, Σᵢ, Σ₀, T) [5-upla]
+
+- Q  = {Inicio, Iden, Numero, Simbolo, }
+
+- q₀ = Inicio 
+
+- Σᵢ = ASCII
+
+- T  : Transiciones
+
+- TT : Tabla de Transiciones de la forma Q x Σᵢ -> Q
+
+
 #### Lenguaje natural
+
 
 #### RegEx
 ```regex
-identificador     --> ([a-zA-z_][a-zA-z_\d]*)
-literal numérico  --> (\d+)
-operadores        --> ([\(\)\[\]\*])
-punctuators       --> (;)
+identificador     --> ([a-zA-Z_][a-zA-Z_\d]*)
+digito            --> (\d+)
+operador          --> ([\(\)\[\]\*])
+punctuator        --> (;)
 ```
 
 #### Gramática
 ```
-identificador:
-            comienzoIdentificador
-            identificador continuaIdentificador
+unidadDeTraduccion:
+            declaracion |
+            unidadDeTraduccion declaracion
 
-comienzoIdentificador:
-            letra
+declaracion:
+            nombre dcl ;
 
-continuaIdentificador:
-            digito
-            letra
+dcl:
+            opcional *'s direct-dcl
 
-literalNumerico:
-            digito
-            literalNumerico
+direct-dcl:
+            nombre
+            (dcl)
+            direct-dcl()
+            direct-dcl[tamaño opcional]
+  
+nombre:
+            alpha |
+            identificador alpha |
+            identificador digito
 
 operador: uno de
             ( ) [ ] *
@@ -57,7 +77,7 @@ operador: uno de
 punctuator:
             ;
 
-letra: uno de
+alpha: uno de
             _ a b c d e f g h i j k l m
               n o p q r s t u v w x y z
               A B C D E F G H I J K L M

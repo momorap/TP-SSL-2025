@@ -1,0 +1,11 @@
+digraph Scanner {
+    rankdir = LR;
+    nodesep = 0.3;
+    ranksep = 1.8;
+    node [shape = "circle"]
+    "-Inicio" -> "+Iden" [label= "C"]
+    "+Iden" -> "+Iden" [label= "C, d"]
+    "-Inicio" -> "+Numero" [label= "d"]
+    "+Numero" -> "+Numero" [label= "d"]
+    "-Inicio" -> "+Simbolo" [label = "Σᵢ - {C, d, }"]
+}
