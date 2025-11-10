@@ -1,23 +1,11 @@
 #include "scanner.h"
 #include <stdio.h>
+#include <stdlib.h>
 
-
-
-int main(int argc, char* argv[]){
-    if (argc < 2)
+int main(){
+    Token token;
+    while (GetNextToken(&token))
     {
-        printf("No se dio archivo de entrada."); 
-        return -1; 
-    }
-    //lectura while de un archivo input y arrojar resultados de tokens leidos en output
-    
-    FILE* file = fopen(argv[1], "r");
-    
-    Token* tokens = tokenize(file); 
-
-    fclose(file);
-    destroy_tokens(tokens); 
-    
-    return 0;
+        printf("Lexema: %s\nTipo de token: %s\n", token.lexeme, TokenTypeAString(token.type));
+    }   
 }
-

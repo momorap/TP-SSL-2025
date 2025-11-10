@@ -6,14 +6,30 @@
 
 typedef enum 
 {
-    TK_INT, TK_CHAR, TK_VOID, TK_FLOAT, TK_DOUBLE, TK_SHORT, TK_LONG, TK_SIGNED, TK_UNSIGNED, //palabras clave
+    // Palabras clave
+    TK_INT, TK_CHAR, TK_VOID, TK_FLOAT, TK_DOUBLE,
+    TK_SHORT, TK_LONG, TK_SIGNED, TK_UNSIGNED,
+    
+    // Identificadores
     TK_IDENT,
+
+    // Numeros
     TK_NUMBER,
-    TK_LPAREN, TK_RPAREN, TK_LBRACK, TK_RBRACK, TK_STAR, //operadores
-    TK_SEMI, // punctuators
+    
+    // Operadores
+    TK_LPAREN, TK_RPAREN, TK_LBRACK, TK_RBRACK, TK_STAR,
+    
+    // Punctuators
+    TK_SEMI,
+
+    // Error    
     LexError,
+
+    // Fin de archivo
     TK_EOF
 } TokenType;
+
+typedef int TokenValue; //int porque guardamos solo el tokenvalue de Ints leidos dentro de []
 
 typedef struct{
     TokenType type;
@@ -21,13 +37,9 @@ typedef struct{
     const char* lexeme;
 } Token;
 
-typedef int TokenValue; //int porque guardamos solo el tokenvalue de Ints leidos dentro de []
-
 bool GetNextToken(Token *t);
+const char* TokenTypeAString(TokenType type);
 FILE* SetSource(FILE *);
 FILE* GetSource(FILE *);
-
-
-typedef struct { const char *word; TokenType type; } Keyword;
 
 #endif
