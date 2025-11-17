@@ -28,9 +28,29 @@ void dirdcl(){
     } else{
         printf("error: nombre o (dcl) esperado\n");
     }
-    while(GetNextToken(&siguienteToken) && (siguienteToken->type == TK_PARENS || siguienteToken->type == TK_CORCH)){ // verifica si es una funcion o un array
-        
-    }
-
     
+    while(GetNextToken(&siguienteToken) && (siguienteToken->type == TK_PARENS || siguienteToken->type == TK_LBRACK)){ // verifica si es una funcion o un array
+        if(siguienteToken->type == TK_PARENS){
+            strcat(out, "función que regresa ");
+        } else{
+            GetNextToken(&siguienteToken);
+            int tipoLeido = siguienteToken->type;
+            switch(tipoLeido){
+                case TK_NUMBER:
+                    int n_array = siguienteToken->lexeme;
+                    if(GetNextToken(&siguienteToken) && siguienteToken->type == TK_RBRACK){
+                        strcat(out, "arreglo de ");
+                        strcat(out, n_array);
+                        strcat(out, " ");
+                    }
+                    break;
+                case TK_RBRACK:
+                    strcat(out, "arreglo de ");
+                    break;
+                default:
+                    printf("error: falta ]");
+                    break;
+            }
+        }    
+    }    
 }

@@ -17,7 +17,7 @@ typedef enum
     TK_NUMBER,
     
     // Operadores
-    TK_LPAREN, TK_RPAREN, TK_LBRACK, TK_RBRACK, TK_STAR,
+    TK_LPAREN, TK_RPAREN, TK_LBRACK, TK_RBRACK, TK_STAR, TK_PARENS,
     
     // Punctuators
     TK_SEMI,
@@ -30,7 +30,7 @@ typedef enum
 } TokenType;
 
 typedef int TokenValue; //int porque guardamos solo el tokenvalue de Ints leidos dentro de []
-
+                        // tokenValue = -1 implica no valor
 typedef struct{
     TokenType type;
     TokenValue value;
