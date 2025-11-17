@@ -82,8 +82,9 @@ bool GetNextToken(Token *t) {
     return true;
 }
 
-const char* TokenTypeAString(TokenType type) {
-    switch (type) {
+const char* TokenTypeAString(Token token) {
+    
+    switch (token.type) {
         // Palabras clave
         case TK_INT:       return "INT";
         case TK_CHAR:      return "CHAR";
@@ -96,7 +97,7 @@ const char* TokenTypeAString(TokenType type) {
         case TK_UNSIGNED:  return "UNSIGNED";
 
         // Identificadores
-        case TK_IDENT:     return "IDENT";
+        case TK_IDENT:      return token.lexeme;
 
         // Numeros
         case TK_NUMBER:    return "NUMBER";

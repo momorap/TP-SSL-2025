@@ -1,9 +1,11 @@
 #include "parser.h"
-#include "scanner.h"
 #include <string.h>
 #include <ctype.h>
 #include <stdlib.h>
 
+extern char * name;
+extern Token token;
+extern char out[10000];
 
 void dcl(){
     int ns;
@@ -16,15 +18,15 @@ void dcl(){
 void dirdcl(){
     Token siguienteToken;
 
-    if(token->type == TK_LPAREN){  // (dcl)
+    if(token.type == TK_LPAREN){  // (dcl)
         dcl();
 
-        if(token->type != TK_RPAREN){
-            perror("error falta )\n");
+        if(token.type != TK_RPAREN){
+            perror("error: falta )\n");
         }
         
-    } else if(token->type == TK_IDENT){ //nombre de variable
-        name = strdup(token->lexeme);
+    } else if(token.type == TK_IDENT){ //nombre de variable
+        name = strdup(token.lexeme);
     } else{
         perror("error: nombre o (dcl) esperado\n");
     }
@@ -41,7 +43,7 @@ void dirdcl(){
             switch(tipoLeido){
                 
                 case TK_NUMBER:
-                    int n_array = siguienteToken.lexeme;
+                    const char *n_array = siguienteToken.lexeme;
                     
                     if(GetNextToken(&siguienteToken) && siguienteToken.type == TK_RBRACK){
                         strcat(out, "arreglo de ");

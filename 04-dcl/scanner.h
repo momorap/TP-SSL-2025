@@ -38,7 +38,7 @@ typedef struct{
 } Token;
 
 bool GetNextToken(Token *t);
-const char* TokenTypeAString(TokenType type);
+const char* TokenTypeAString(Token token);
 FILE* SetSource(FILE *);
 FILE* GetSource(FILE *);
 

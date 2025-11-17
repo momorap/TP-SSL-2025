@@ -1,13 +1,10 @@
 #ifndef PARSER_H
 #define PARSER_H
 
-#include <stdbool.h>
+#include "scanner.h"
 
-// define MAXTOKEN 100
-
-char * name;
-Token token;
-char out[10000];
+void dcl();
+void dirdcl();
 
 
 #endif
