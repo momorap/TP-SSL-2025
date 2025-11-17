@@ -22,7 +22,7 @@ bool GetNextToken(Token *t) {
         t->type = TK_EOF;
         return false;
     }
-
+    
     /* Palabras clave */
     if (isalpha(c) || c == '_') {
         char buf[64];
@@ -85,37 +85,37 @@ bool GetNextToken(Token *t) {
 const char* TokenTypeAString(TokenType type) {
     switch (type) {
         // Palabras clave
-        case TK_INT:       return "TK_INT";
-        case TK_CHAR:      return "TK_CHAR";
-        case TK_VOID:      return "TK_VOID";
-        case TK_FLOAT:     return "TK_FLOAT";
-        case TK_DOUBLE:    return "TK_DOUBLE";
-        case TK_SHORT:     return "TK_SHORT";
-        case TK_LONG:      return "TK_LONG";
-        case TK_SIGNED:    return "TK_SIGNED";
-        case TK_UNSIGNED:  return "TK_UNSIGNED";
+        case TK_INT:       return "INT";
+        case TK_CHAR:      return "CHAR";
+        case TK_VOID:      return "VOID";
+        case TK_FLOAT:     return "FLOAT";
+        case TK_DOUBLE:    return "DOUBLE";
+        case TK_SHORT:     return "SHORT";
+        case TK_LONG:      return "LONG";
+        case TK_SIGNED:    return "SIGNED";
+        case TK_UNSIGNED:  return "UNSIGNED";
 
         // Identificadores
-        case TK_IDENT:     return "TK_IDENT";
+        case TK_IDENT:     return "IDENT";
 
         // Numeros
-        case TK_NUMBER:    return "TK_NUMBER";
+        case TK_NUMBER:    return "NUMBER";
 
         // Operadores
-        case TK_LPAREN:    return "TK_LPAREN";
-        case TK_RPAREN:    return "TK_RPAREN";
-        case TK_LBRACK:    return "TK_LBRACK";
-        case TK_RBRACK:    return "TK_RBRACK";
-        case TK_STAR:      return "TK_STAR";
+        case TK_LPAREN:    return "LPAREN";
+        case TK_RPAREN:    return "RPAREN";
+        case TK_LBRACK:    return "LBRACK";
+        case TK_RBRACK:    return "RBRACK";
+        case TK_STAR:      return "STAR";
 
         // Punctuators
-        case TK_SEMI:      return "TK_SEMI";
+        case TK_SEMI:      return "SEMI";
 
         // Error
         case LexError:     return "LexError";
 
         // Fin de archivo
-        case TK_EOF:       return "TK_EOF";
+        case TK_EOF:       return "EOF";
 
         // Default
         default:           return "UnknownToken";

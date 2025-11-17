@@ -6,9 +6,8 @@
 // define MAXTOKEN 100
 
 char * name;
+Token token;
 char out[10000];
-bool Parseo();
-
 
 
 #endif

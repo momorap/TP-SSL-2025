@@ -4,51 +4,58 @@
 #include <ctype.h>
 #include <stdlib.h>
 
-Token *tokenActual;
-
 
 void dcl(){
     int ns;
-    for (ns = 0; GetNextToken(&tokenActual) && tokenActual->type == TK_STAR; ns++);
-    dirdcl();
+    for (ns = 0; GetNextToken(&token) && token.type == TK_STAR; ns++);
+    dirdcl(); 
     while (ns-- > 0)
         strcat(out, "puntero a ");
 }
 
 void dirdcl(){
-    Token* siguienteToken;
+    Token siguienteToken;
 
-    if(tokenActual->type == TK_LPAREN){  // (dcl)
+    if(token->type == TK_LPAREN){  // (dcl)
         dcl();
-        if(tokenActual->type != TK_RPAREN){
-            printf("error falta )\n");
+
+        if(token->type != TK_RPAREN){
+            perror("error falta )\n");
         }
-    } else if(tokenActual->type == TK_IDENT){ //nombre de variable
-        name = strdup(tokenActual->lexeme);
+        
+    } else if(token->type == TK_IDENT){ //nombre de variable
+        name = strdup(token->lexeme);
     } else{
-        printf("error: nombre o (dcl) esperado\n");
+        perror("error: nombre o (dcl) esperado\n");
     }
     
-    while(GetNextToken(&siguienteToken) && (siguienteToken->type == TK_PARENS || siguienteToken->type == TK_LBRACK)){ // verifica si es una funcion o un array
-        if(siguienteToken->type == TK_PARENS){
+    while(GetNextToken(&siguienteToken) && (siguienteToken.type == TK_PARENS || siguienteToken.type == TK_LBRACK)){ // verifica si es una funcion o un array
+        
+        if(siguienteToken.type == TK_PARENS){
             strcat(out, "función que regresa ");
         } else{
+            
             GetNextToken(&siguienteToken);
-            int tipoLeido = siguienteToken->type;
+            int tipoLeido = siguienteToken.type;
+            
             switch(tipoLeido){
+                
                 case TK_NUMBER:
-                    int n_array = siguienteToken->lexeme;
-                    if(GetNextToken(&siguienteToken) && siguienteToken->type == TK_RBRACK){
+                    int n_array = siguienteToken.lexeme;
+                    
+                    if(GetNextToken(&siguienteToken) && siguienteToken.type == TK_RBRACK){
                         strcat(out, "arreglo de ");
                         strcat(out, n_array);
                         strcat(out, " ");
                     }
                     break;
+                
                 case TK_RBRACK:
                     strcat(out, "arreglo de ");
                     break;
+                
                 default:
-                    printf("error: falta ]");
+                    perror("error: falta ]");
                     break;
             }
         }    
