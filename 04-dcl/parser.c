@@ -9,7 +9,7 @@ extern char out[10000];
 
 void dcl(){
     int ns;
-    for (ns = 0; GetNextToken(&token) && token.type == TK_STAR; ns++);
+    for (ns = 0; token.type == TK_STAR && GetNextToken(&token); ns++);
     dirdcl(); 
     while (ns-- > 0)
         strcat(out, "puntero a ");
@@ -21,22 +21,34 @@ void dirdcl(){
     if(token.type == TK_LPAREN){  // (dcl)
         dcl();
 
-        if(token.type != TK_RPAREN){
+        GetNextToken(&token);
+        if(token.type != TK_RPAREN)
+        {
             perror("error: falta )\n");
+            printf("Token Leído: %d y lexema leído: %s \n", token.type, token.lexeme);
+            
         }
-        
     } else if(token.type == TK_IDENT){ //nombre de variable
         name = strdup(token.lexeme);
     } else{
         perror("error: nombre o (dcl) esperado\n");
     }
-    
-    while(GetNextToken(&siguienteToken) && (siguienteToken.type == TK_PARENS || siguienteToken.type == TK_LBRACK)){ // verifica si es una funcion o un array
+    GetNextToken(&token);
+
+    while(token.type == TK_LBRACK || token.type == TK_LPAREN){ // verifica si es una funcion o un array
         
-        if(siguienteToken.type == TK_PARENS){
+        //if(siguienteToken.type == TK_PARENS){ 
+        //   strcat(out, "función que regresa ");
+        //} else {
+        
+        if(token.type == TK_LPAREN)
+        {
+            GetNextToken(&token);
+            if (token.type != TK_RPAREN)
+                perror("error: falta ) en función");
             strcat(out, "función que regresa ");
-        } else{
-            
+        }
+        else {   
             GetNextToken(&siguienteToken);
             int tipoLeido = siguienteToken.type;
             
@@ -60,6 +72,9 @@ void dirdcl(){
                     perror("error: falta ]");
                     break;
             }
-        }    
-    }    
+
+            
+        }
+        GetNextToken(&token); 
+    }   
 }
