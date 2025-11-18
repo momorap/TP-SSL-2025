@@ -90,8 +90,7 @@ digito: uno de
 ## Levantar el TP
 ``` 
 cd 04-dcl
-make 
-make run
+make testParser
 ```
 ### Consideraciones:
 - se utiliza un archivo de testeo llamado "testeo.c" con paht modificable en el make o el mismo archivo tambien modificable
