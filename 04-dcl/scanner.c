@@ -65,7 +65,14 @@ bool GetNextToken(Token *t) {
     switch (c) {
         case ')': t->type = TK_RPAREN; t->lexeme = ")"; break;
         case '(': 
-            t->type = TK_LPAREN; t->lexeme = "(";
+            if((c=getchar())==')') {
+                t->type = TK_PARENS; 
+                t->lexeme = "()";
+            }else{
+                t->type = TK_LPAREN; 
+                t->lexeme = "(";
+                ungetc(c,stdin);
+            }
             break;
         case '[': t->type = TK_LBRACK; t->lexeme = "["; break;
         case ']': t->type = TK_RBRACK; t->lexeme = "]"; break;
@@ -73,7 +80,7 @@ bool GetNextToken(Token *t) {
         case ';': t->type = TK_SEMI; t->lexeme = ";"; break;
         default: t->type = LexError; return false;
     }
-    printf("Se leyo: %s\n", t->lexeme);
+   // printf("Se leyo: %s\n", t->lexeme);
     return true;
 }
 
