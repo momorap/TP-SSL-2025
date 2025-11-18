@@ -78,7 +78,7 @@ bool GetNextToken(Token *t) {
         case ';': t->type = TK_SEMI; t->lexeme = ";"; break;
         default: t->type = LexError; return false;
     }
-
+    printf("Se leyo: %s\n", t->lexeme);
     return true;
 }
 

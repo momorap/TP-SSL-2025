@@ -1,6 +1,2 @@
-int a;
-bool c();
 
-char ****a[]();
-
-int *(a);
+int *(a)();
