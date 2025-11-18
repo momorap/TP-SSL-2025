@@ -55,18 +55,18 @@ unidadDeTraduccion:
             unidadDeTraduccion declaracion
 
 declaracion:
-            nombre dcl ;
+            identificador dcl ;
 
 dcl:
             opcional *'s direct-dcl
 
 direct-dcl:
-            nombre
+            identificador
             (dcl)
             direct-dcl()
             direct-dcl[tamaño opcional]
   
-nombre:
+identificador:
             alpha |
             identificador alpha |
             identificador digito
@@ -86,3 +86,13 @@ alpha: uno de
 digito: uno de
             0 1 2 3 4 5 6 7 8 9
 ```
+
+## Levantar el TP
+``` 
+cd 04-dcl
+make 
+make run
+```
+### Consideraciones:
+- se utiliza un archivo de testeo llamado "testeo.c" con paht modificable en el make o el mismo archivo tambien modificable
+- cuando se realiza el run, se utiliza por defecto la ultima version guardada del paht indicado en el make
