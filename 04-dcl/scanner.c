@@ -2,6 +2,7 @@
 #include <string.h>
 #include <ctype.h>
 #include <stdlib.h>
+#include <stdio.h>
 
 typedef struct { const char *word; TokenType type; } Keyword;
 
@@ -63,17 +64,8 @@ bool GetNextToken(Token *t) {
 
     /* Operadores y Puntuators */
     switch (c) {
+        case '(': t->type = TK_LPAREN; t->lexeme = "("; break;
         case ')': t->type = TK_RPAREN; t->lexeme = ")"; break;
-        case '(': 
-            if((c=getchar())==')') {
-                t->type = TK_PARENS; 
-                t->lexeme = "()";
-            }else{
-                t->type = TK_LPAREN; 
-                t->lexeme = "(";
-                ungetc(c,stdin);
-            }
-            break;
         case '[': t->type = TK_LBRACK; t->lexeme = "["; break;
         case ']': t->type = TK_RBRACK; t->lexeme = "]"; break;
         case '*': t->type = TK_STAR; t->lexeme = "*"; break;

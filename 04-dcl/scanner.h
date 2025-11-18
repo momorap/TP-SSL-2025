@@ -1,7 +1,6 @@
 #ifndef SCANNER_H
 #define SCANNER_H
 
-#include <stdio.h>
 #include <stdbool.h>
 
 typedef enum 
@@ -17,7 +16,7 @@ typedef enum
     TK_NUMBER,
     
     // Operadores
-    TK_LPAREN, TK_RPAREN, TK_LBRACK, TK_RBRACK, TK_STAR, TK_PARENS,
+    TK_LPAREN, TK_RPAREN, TK_LBRACK, TK_RBRACK, TK_STAR,
     
     // Punctuators
     TK_SEMI,

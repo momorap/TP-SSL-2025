@@ -6,5 +6,4 @@
 void dcl();
 void dirdcl();
 
-
 #endif

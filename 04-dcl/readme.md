@@ -1,4 +1,4 @@
-# Trabajo Práctico N°4: Scanner
+# Trabajo Práctico N°4: DCL
 
 ## Consigna
 
@@ -26,7 +26,7 @@ Para simplificar el trabajo, las especificaciones e implementación del scanner 
 
 M = (Q, q₀, Σᵢ, Σ₀, T) [5-upla]
 
-- Q  = {Inicio, Iden, Numero, Simbolo, }
+- Q  = {Inicio, Iden, Numero, Simbolo}
 
 - q₀ = Inicio 
 
@@ -88,10 +88,12 @@ digito: uno de
 ```
 
 ## Levantar el TP
-``` 
-cd 04-dcl
-make testParser
 ```
+$ cd 04-dcl
+$ make testParser
+```
+
 ### Consideraciones:
-- se utiliza un archivo de testeo llamado "testeo.c" con paht modificable en el make o el mismo archivo tambien modificable
-- cuando se realiza el run, se utiliza por defecto la ultima version guardada del paht indicado en el make
+- Se utiliza un archivo de testeo llamado "testeo.c" el cual se puede modificar; o también, se puede modificar el path del test a usar en el makefile.
+
+- Cuando se realiza el testParser, se utiliza por defecto la última versión guardada del path indicado en el makefile

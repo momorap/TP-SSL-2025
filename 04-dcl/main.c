@@ -2,11 +2,15 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#define ROJO   "\033[31m"
+#define RESET  "\033[0m"
 
 char tipoDeDato[100];
 char * name;
 Token token;
 char out[10000];
+char outError[10000];
+int error = 0;
 
 int main(){
     while (GetNextToken(&token))
@@ -14,8 +18,15 @@ int main(){
         strcpy(tipoDeDato, TokenTypeAString(token));
         out[0] = '\0';
         dcl();
-        // if (token.type != TK_SEMI)
-            // perror("error de sintaxis\n");
+        if (error == -1){
+            printf(ROJO"%s en la declaracion de: %s \n"RESET,outError, name);
+            return -1;
+        }
+        if (token.type != TK_SEMI){
+            printf(ROJO"error: error de sintaxis en la declaracion de: %s \n"RESET, name);
+            return -1;
+        }
+    
         printf("%s: %s%s\n", name, out, tipoDeDato);
     }
 }
