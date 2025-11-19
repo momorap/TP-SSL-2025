@@ -93,11 +93,13 @@ const char* TokenTypeAString(Token token) {
         // Identificadores
         case TK_IDENT:      return token.lexeme;
 
+        
+/*
         // Numeros
         case TK_NUMBER:    return "NUMBER";
 
         // Operadores
-        case TK_LPAREN:    return "LPAREN";
+       case TK_LPAREN:    return "LPAREN";
         case TK_RPAREN:    return "RPAREN";
         case TK_LBRACK:    return "LBRACK";
         case TK_RBRACK:    return "RBRACK";
@@ -111,8 +113,8 @@ const char* TokenTypeAString(Token token) {
 
         // Fin de archivo
         case TK_EOF:       return "EOF";
-
+*/
         // Default
-        default:           return "UnknownToken";
+        default:           return "LexError";
     }
 }

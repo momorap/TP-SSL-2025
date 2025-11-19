@@ -11,7 +11,7 @@ extern char outError[10000];
 extern int error;
 
 void dcl(){
-    if(error ==-1){
+    if(error ==-1 ||error ==-2){
         return;
     }
     int ns;
@@ -28,7 +28,7 @@ void dcl(){
 
 void dirdcl(){
     // Token siguienteToken;
-    if(error ==-1){
+    if(error ==-1 ||error ==-2 ){
         return;
     }
     if(token.type == TK_LPAREN){  // (dcl)
@@ -46,8 +46,8 @@ void dirdcl(){
         name = strdup(token.lexeme);
         // GetNextToken(&token)
     } else{
-        strcat(outError,"error: nombre o (dcl) esperado");
-        error = -1;
+        strcat(outError,"error: identificador o (dcl) esperado");
+        error = -2;
        
     }
     //printf("Pase por else if lectura pre while \n");
@@ -67,7 +67,7 @@ void dirdcl(){
                 default:
                     strcat(outError,"error: falta )");
                     error = -1;
-                    break;
+                    return;
                 }
             }
         } else if(GetNextToken(&token)){
@@ -81,7 +81,11 @@ void dirdcl(){
                         strcat(out, "arreglo de ");
                         strcat(out, n_array);
                         strcat(out, " ");
+                    }else{
+                        strcat(outError,"error: falta ]"); //probar
+                        error = -1;
                     }
+
                     break;
                 
                 case TK_RBRACK:

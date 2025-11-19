@@ -7,7 +7,7 @@ BORRAR_COMENTS= ../03-SinComentarios
 testParser: dcl
 	$(MAKE) -C $(BORRAR_COMENTS) RemoveComments1
 	$(BORRAR_COMENTS)/RemoveComments1 < $(TEST) > $(OUT)
-	./dcl < $(OUT)
+	-./dcl < $(OUT)
 	rm $(OUT)
 
 scanner.o: scanner.c scanner.h
