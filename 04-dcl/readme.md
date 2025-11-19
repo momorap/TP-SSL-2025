@@ -24,9 +24,9 @@ Para simplificar el trabajo, las especificaciones e implementación del scanner 
 
 #### Autómata finito
 
-M = (Q, q₀, Σᵢ, Σ₀, T) [5-upla]
+M = (Q, q₀, Σᵢ,  T) [4-upla]
 
-- Q  = {Inicio, Iden, Numero, Simbolo, }
+- Q  = {Inicio, Iden, Numero, Operador}
 
 - q₀ = Inicio 
 
@@ -35,6 +35,20 @@ M = (Q, q₀, Σᵢ, Σ₀, T) [5-upla]
 - T  : Transiciones
 
 - TT : Tabla de Transiciones de la forma Q x Σᵢ -> Q
+
+- C = {a..z, A..Z, _}
+
+- O = { ( , [ , ) , ] ,  ;  , * }
+
+- d = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
+
+
+
+| TT             | d          | O          | C              | 
+|----------------|------------|------------|----------------|
+| Inicio         | Numero     | Operador   | Iden           | 
+
+
 
 
 #### Lenguaje natural

@@ -7,5 +7,5 @@ digraph Scanner {
     "+Iden" -> "+Iden" [label= "C, d"]
     "-Inicio" -> "+Numero" [label= "d"]
     "+Numero" -> "+Numero" [label= "d"]
-    "-Inicio" -> "+Simbolo" [label = "Σᵢ - {C, d, }"]
+    "-Inicio" -> "+Operador" [label = "O"]
 }
