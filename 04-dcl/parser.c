@@ -2,16 +2,10 @@
 #include <string.h>
 #include <ctype.h>
 #include <stdlib.h>
-
-
-extern char * name;
-extern Token token;
-extern char out[10000];
-extern char outError[10000];
-extern int error;
+#include "ut.h"
 
 void dcl(){
-    if(error ==-1 ||error ==-2){
+    if(error == -1){
         return;
     }
     int ns;
@@ -28,7 +22,7 @@ void dcl(){
 
 void dirdcl(){
     // Token siguienteToken;
-    if(error ==-1 ||error ==-2 ){
+    if(error == -1){
         return;
     }
     if(token.type == TK_LPAREN){  // (dcl)
@@ -46,8 +40,8 @@ void dirdcl(){
         name = strdup(token.lexeme);
         // GetNextToken(&token)
     } else{
-        strcat(outError,"error: identificador o (dcl) esperado");
-        error = -2;
+        strcat(outError,"error: nombre de menos de 63 caracteres o (dcl) esperado");
+        error = -1;
        
     }
     //printf("Pase por else if lectura pre while \n");
@@ -67,25 +61,21 @@ void dirdcl(){
                 default:
                     strcat(outError,"error: falta )");
                     error = -1;
-                    return;
+                    break;
                 }
             }
         } else if(GetNextToken(&token)){
             int tipoLeido = token.type;
             switch(tipoLeido){
-                
+                const char *n_array;
                 case TK_NUMBER:
-                    const char *n_array = token.lexeme;
+                    n_array = token.lexeme;
                     
                     if(GetNextToken(&token) && token.type == TK_RBRACK){
                         strcat(out, "arreglo de ");
                         strcat(out, n_array);
                         strcat(out, " ");
-                    }else{
-                        strcat(outError,"error: falta ]"); //probar
-                        error = -1;
                     }
-
                     break;
                 
                 case TK_RBRACK:
