@@ -1,4 +1,4 @@
-# Trabajo Práctico N°4: Scanner
+# Trabajo Práctico N°4: DCL
 
 ## Consigna
 
@@ -69,18 +69,18 @@ unidadDeTraduccion:
             unidadDeTraduccion declaracion
 
 declaracion:
-            nombre dcl ;
+            identificador dcl ;
 
 dcl:
             opcional *'s direct-dcl
 
 direct-dcl:
-            nombre
+            identificador
             (dcl)
             direct-dcl()
             direct-dcl[tamaño opcional]
   
-nombre:
+identificador:
             alpha |
             identificador alpha |
             identificador digito
@@ -100,3 +100,14 @@ alpha: uno de
 digito: uno de
             0 1 2 3 4 5 6 7 8 9
 ```
+
+## Levantar el TP
+```
+$ cd 04-dcl
+$ make testParser
+```
+
+### Consideraciones:
+- Se utiliza un archivo de testeo llamado "testeo.c" el cual se puede modificar; o también, se puede modificar el path del test a usar en el makefile.
+
+- Cuando se realiza el testParser, se utiliza por defecto la última versión guardada del path indicado en el makefile

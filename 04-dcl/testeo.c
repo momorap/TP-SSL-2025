@@ -1,5 +1,10 @@
-asd1
-char 1asd
 int a;
-double b[10]
-;
+algo (b)();
+algo c[]();
+akjds (d);
+double (*e()[])(); //hola como estas
+hola ca()[];
+jijo (((*(a))[]))(); /*como vaaa*/
+int *****coso()();
+float z[10][20][1];
+char hola[10];
