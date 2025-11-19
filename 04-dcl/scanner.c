@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+#define MAX 64
+
 typedef struct { const char *word; TokenType type; } Keyword;
 
 static Keyword keywords[] = {
@@ -26,11 +28,20 @@ bool GetNextToken(Token *t) {
     
     /* Palabras clave */
     if (isalpha(c) || c == '_') {
-        char buf[64];
+        int len = 0;
+        char buf[MAX];
         char *p = buf;
         *p++ = c;
-        while (isalnum(c = getchar()) || c == '_')
-            *p++ = c;
+        len++;
+        while (isalnum(c = getchar()) || c == '_'){
+            if(len > MAX - 2){
+                t->type = LexError;
+                return false;
+            }
+            else{
+                *p++ = c;
+            }
+        }    
         *p = '\0';
         ungetc(c, stdin);
 
@@ -93,13 +104,11 @@ const char* TokenTypeAString(Token token) {
         // Identificadores
         case TK_IDENT:      return token.lexeme;
 
-        
-/*
         // Numeros
         case TK_NUMBER:    return "NUMBER";
 
         // Operadores
-       case TK_LPAREN:    return "LPAREN";
+        case TK_LPAREN:    return "LPAREN";
         case TK_RPAREN:    return "RPAREN";
         case TK_LBRACK:    return "LBRACK";
         case TK_RBRACK:    return "RBRACK";
@@ -113,8 +122,8 @@ const char* TokenTypeAString(Token token) {
 
         // Fin de archivo
         case TK_EOF:       return "EOF";
-*/
+
         // Default
-        default:           return "LexError";
+        default:           return "UnknownToken";
     }
 }
