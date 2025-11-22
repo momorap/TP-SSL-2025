@@ -3,10 +3,10 @@
 
 char tipoDeDato[100];
 char * name;
-Token token;
 char out[10000];
 char outError[10000];
 int error = 0;
+Token token;
 
 int ut(){
     while (GetNextToken(&token))
@@ -15,11 +15,11 @@ int ut(){
         out[0] = '\0';
         dcl();
         if (error == -1){
-            printf(ROJO"%s en la declaracion de: %s \n"RESET,outError, name);
+            fprintf(stderr, ROJO"%s en la declaracion de: %s \n"RESET,outError, name);
             return -1;
         }
         if (token.type != TK_SEMI){
-            printf(ROJO"error: error de sintaxis en la declaracion de: %s \n"RESET, name);
+            fprintf(stderr, ROJO"error: error de sintaxis en la declaracion de: %s \n"RESET, name);
             return -1;
         }
     

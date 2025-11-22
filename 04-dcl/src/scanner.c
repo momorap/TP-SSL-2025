@@ -6,6 +6,7 @@
 
 #define MAX 64
 
+
 typedef struct { const char *word; TokenType type; } Keyword;
 
 static Keyword keywords[] = {
@@ -16,72 +17,93 @@ static Keyword keywords[] = {
     {NULL, 0}
 };
 
-bool GetNextToken(Token *t) {
-    int c;
-    while ((c = getchar()) == ' ' || c == '\t' || c == '\n');
+static inline bool isNonDigit(const char character)
+{
+    return isalpha(character) || character == '_'; 
+}
 
-    if (c == EOF) {
-        t->value = 0;
-        t->type = TK_EOF;
+static bool isKeyword(const char* const buffer, TokenType* const type) // efecto de lado: Asigna el token type
+{
+    for (int i = 0; keywords[i].word != NULL; i++)
+    {
+        if(strcmp(buffer, keywords[i].word) == 0)
+        {
+            *type = keywords[i].type;
+            return true;
+        }
+    }
+    return false;
+}
+
+static void readWhile(int (*condition)(int), char* buffer_ptr, int character)
+{
+    int len = 0;
+
+    do 
+    {
+        if(len < MAX - 2)
+            *buffer_ptr++ = character;
+            
+        
+        
+        ++len;
+    } while(condition(character = getchar()));
+    
+    *buffer_ptr = '\0';
+
+    ungetc(character, stdin); 
+}
+
+static inline int isNonDigitOrIsDigit(const int character)
+{
+    return isNonDigit(character) || isdigit(character);
+}
+
+bool GetNextToken(Token* const token) {
+    int character;
+    while ((character = getchar()) == ' ' || character == '\t' || character == '\n');
+
+    if (character == EOF) {
+        token->value = 0;
+        token->type = TK_EOF;
         return false;
     }
     
     /* Palabras clave */
-    if (isalpha(c) || c == '_') {
-        int len = 0;
+    if (isNonDigit(character)) {
         char buf[MAX];
-        char *p = buf;
-        *p++ = c;
-        len++;
-        while (isalnum(c = getchar()) || c == '_'){
-            if(len > MAX - 2){
-                t->type = LexError;
-                return false;
-            }
-            else{
-                *p++ = c;
-            }
-        }    
-        *p = '\0';
-        ungetc(c, stdin);
+    
+        readWhile(isNonDigitOrIsDigit, buf, character); 
 
-        for (int j = 0; keywords[j].word != NULL; j++) {
-            if (strcmp(buf, keywords[j].word) == 0) {
-                t->type = keywords[j].type;
-                t->lexeme = strdup(buf);
-                return true;
-            }
-        }
+        if(!isKeyword(buf, &(token->type)))
+            token->type = TK_IDENT;
 
-        t->type = TK_IDENT;
-        t->lexeme = strdup(buf);
+        token->lexeme = strdup(buf);
         return true;
     }
 
     /* Números */
-    if (isdigit(c)) {
-        char buf[64];
-        char *p = buf;
-        *p++ = c;
-        while (isdigit(c = getchar()))
-            *p++ = c;
-        *p = '\0';
-        ungetc(c, stdin);
-        t->type = TK_NUMBER;
-        t->value = atoi(buf);
-        t->lexeme = strdup(buf);
+    if (isdigit(character)) {
+        char buf[MAX];
+
+        readWhile(isdigit, buf, character);
+
+        token->type = TK_NUMBER;
+        token->value = atoi(buf);
+        token->lexeme = strdup(buf);
+
         return true;
     }
 
     /* Operadores y Puntuators */
-    switch (c) {
-        case '(': t->type = TK_LPAREN; t->lexeme = "("; break;
-        case ')': t->type = TK_RPAREN; t->lexeme = ")"; break;
-        case '[': t->type = TK_LBRACK; t->lexeme = "["; break;
-        case ']': t->type = TK_RBRACK; t->lexeme = "]"; break;
-        case '*': t->type = TK_STAR; t->lexeme = "*"; break;
-        case ';': t->type = TK_SEMI; t->lexeme = ";"; break;
-        default: t->type = LexError; return false;
+    switch (character) {
+        case '(': token->type = TK_LPAREN; token->lexeme = "("; break;
+        case ')': token->type = TK_RPAREN; token->lexeme = ")"; break;
+        case '[': token->type = TK_LBRACK; token->lexeme = "["; break;
+        case ']': token->type = TK_RBRACK; token->lexeme = "]"; break;
+        case '*': token->type = TK_STAR; token->lexeme = "*"; break;
+        case ';': token->type = TK_SEMI; token->lexeme = ";"; break;
+        default: token->type = LexError; return false;
     }
    // printf("Se leyo: %s\n", t->lexeme);
     return true;

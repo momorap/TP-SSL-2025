@@ -2,6 +2,7 @@
 TEST = ./tests/testeo.c
 OUT = ./tests/testeo.s
 BORRAR_COMENTS = ../03-SinComentarios
+C_FLAGS=-g
 
 OUT_DIR = $(shell pwd)/out
 
@@ -14,8 +15,8 @@ testParser: build
 	rm $(OUT)
 
 build: 
-	make -C ./src OUT_DIR=$(OUT_DIR)
-	cc $(OUT_DIR)/main.o $(OUT_DIR)/scanner.o $(OUT_DIR)/parser.o $(OUT_DIR)/ut.o -o dcl
+	make -C ./src OUT_DIR=$(OUT_DIR) C_FLAGS=$(C_FLAGS)
+	cc $(C_FLAGS) $(OUT_DIR)/main.o $(OUT_DIR)/scanner.o $(OUT_DIR)/parser.o $(OUT_DIR)/ut.o -o dcl
 
 clean:
 	rm -f $(OUT_DIR)/*.o dcl
