@@ -1,30 +1,21 @@
 # Archivo de prueba
-
-TEST = testeo.c
-OUT = testeo.s
+TEST = ./tests/testeo.c
+OUT = ./tests/testeo.s
 BORRAR_COMENTS = ../03-SinComentarios
+
+OUT_DIR = $(shell pwd)/out
+
 .PHONY:  testParser clean
 
-testParser: dcl
+testParser: build
 	$(MAKE) -C $(BORRAR_COMENTS) RemoveComments1
 	$(BORRAR_COMENTS)/RemoveComments1 < $(TEST) > $(OUT)
 	./dcl < $(OUT)
 	rm $(OUT)
 
-scanner.o: scanner.c scanner.h
-	cc -c scanner.c -o scanner.o
-
-parser.o: parser.c parser.h scanner.h ut.h
-	cc -c parser.c -o parser.o
-
-main.o: main.c ut.h
-	cc -c main.c -o main.o
-
-ut.o: ut.c ut.h parser.h
-	cc -c ut.c -o ut.o
-
-dcl: main.o scanner.o parser.o ut.o
-	cc main.o scanner.o parser.o ut.o -o dcl
+build: 
+	make -C ./src OUT_DIR=$(OUT_DIR)
+	cc $(OUT_DIR)/main.o $(OUT_DIR)/scanner.o $(OUT_DIR)/parser.o $(OUT_DIR)/ut.o -o dcl
 
 clean:
-	rm -f *.o dcl
+	rm -f $(OUT_DIR)/*.o dcl
