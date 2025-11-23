@@ -19,4 +19,5 @@ build:
 	cc $(C_FLAGS) $(OUT_DIR)/main.o $(OUT_DIR)/scanner.o $(OUT_DIR)/parser.o $(OUT_DIR)/ut.o -o dcl
 
 clean:
-	rm -f $(OUT_DIR)/*.o dcl
+	rm -f $(OUT_DIR)/*.o dcl $(OUT)
+	$(MAKE) -C $(BORRAR_COMENTS) clean

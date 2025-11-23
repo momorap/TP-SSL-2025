@@ -41,11 +41,8 @@ static void readWhile(int (*condition)(int), char* buffer_ptr, int character)
 
     do 
     {
-        if(len < MAX - 2)
+        if(len < MAX - 1)
             *buffer_ptr++ = character;
-            
-        
-        
         ++len;
     } while(condition(character = getchar()));
     
@@ -113,15 +110,15 @@ const char* TokenTypeAString(Token token) {
     
     switch (token.type) {
         // Palabras clave
-        case TK_INT:       return "INT";
-        case TK_CHAR:      return "CHAR";
-        case TK_VOID:      return "VOID";
-        case TK_FLOAT:     return "FLOAT";
-        case TK_DOUBLE:    return "DOUBLE";
-        case TK_SHORT:     return "SHORT";
-        case TK_LONG:      return "LONG";
-        case TK_SIGNED:    return "SIGNED";
-        case TK_UNSIGNED:  return "UNSIGNED";
+        case TK_INT:       return "int";
+        case TK_CHAR:      return "char";
+        case TK_VOID:      return "void";
+        case TK_FLOAT:     return "float";
+        case TK_DOUBLE:    return "double";
+        case TK_SHORT:     return "short";
+        case TK_LONG:      return "long";
+        case TK_SIGNED:    return "signed";
+        case TK_UNSIGNED:  return "unsigned";
 
         // Identificadores
         case TK_IDENT:      return token.lexeme;
