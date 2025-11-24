@@ -39,7 +39,7 @@ typedef struct{
 
 typedef struct{
     char* identificador;
-    nodoIdent* nextNodo;
+    struct nodoIdent* nextNodo;
 } nodoIdent;
 
 bool GetNextToken(Token *t);

@@ -5,10 +5,12 @@
 El objetivo del trabajo es construir un analizador léxico (scanner) capaz de detectar y categorizar correctamente tokens que lea en declaraciones del lenguaje C.
 El scanner trabaja sobre el nivel léxico, identificando y separando los lexemas/tokens necesarios para el análisis posterior.
 
-## Consideraciones
+## Aclaraciones de consigna
 Para simplificar el trabajo, las especificaciones e implementación del scanner no tendran en cuenta los siguientes aspectos del lenguaje C:
 
 ✓ Sufijos de literales numericos (Ej: 10L, 10U, 10ULL, etc)
+
+✓ Representacion de numeros como octales o hexadecimales
 
 ✓ Expresiones. Esto como consecuencia también remueve inicializaciones y operadores como +, ++, -, etc.
 
@@ -38,15 +40,18 @@ M = (Q, q₀, Σᵢ,  T) [4-upla]
 
 - C = {a..z, A..Z, _}
 
-- O = { ( , [ , ) , ] ,  ;  , * }
-
 - d = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
 
+- O = { ( , [ , ) , ] ,  ;  , * }
 
 
-| TT             | d          | O          | C              | 
+
+| TT             | C          | d          | O              | 
 |----------------|------------|------------|----------------|
-| Inicio         | Numero     | Operador   | Iden           | 
+| Inicio         | Iden       | Numero     | Operador       | 
+| Iden           | Iden       | Iden       | -              | 
+| Numero         | -          | Numero     | -              | 
+
 
 
 
@@ -107,7 +112,9 @@ $ cd 04-dcl
 $ make testParser
 ```
 
-### Consideraciones:
+### Consideraciones del trabajo:
+- Al obtener tokens de identificadores o numerales, se toma como máximo los primeros 63 caracteres significativos de estos, de tener más caracteres estos son truncados.
+
 - Se utiliza un archivo de testeo llamado "testeo.c" el cual se puede modificar; o también, se puede modificar el path del test a usar en el makefile.
 
 - Cuando se realiza el testParser, se utiliza por defecto la última versión guardada del path indicado en el makefile
