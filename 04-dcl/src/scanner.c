@@ -77,7 +77,7 @@ bool GetNextToken(Token* const token) {
     
         readWhile(isNonDigitOrIsDigit, buf, character); 
 
-        if(!isKeyword(buf, &token)){
+        if(!isKeyword(buf, token)){
             token->type = TK_IDENT;
             token->value = obtenerIndex(buf);
         }

@@ -37,13 +37,17 @@ typedef struct{
     const char* lexeme;
 } Token;
 
-typedef struct{
+typedef struct nodoIdent{
     char* identificador;
     struct nodoIdent* nextNodo;
 } nodoIdent;
 
 bool GetNextToken(Token *t);
 const char* TokenTypeAString(Token token);
+int obtenerIndex(char* buf);
+nodoIdent* nuevoNodoIdent(char* buf);
+char* obtenerIdentDeTabla(int index);
+
 //FILE* SetSource(FILE *);
 //FILE* GetSource(FILE *);
 
