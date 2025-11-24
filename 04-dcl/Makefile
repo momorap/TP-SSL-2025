@@ -4,9 +4,9 @@ OUT = ./tests/testeo.s
 BORRAR_COMENTS = ../03-SinComentarios
 C_FLAGS=-g
 
-OUT_DIR = $(shell pwd)/out
+OUT_DIR := out
 
-.PHONY:  testParser clean
+.PHONY:  testParser clean build
 
 testParser: build
 	$(MAKE) -C $(BORRAR_COMENTS) RemoveComments1
@@ -14,10 +14,12 @@ testParser: build
 	./dcl < $(OUT)
 	rm $(OUT)
 
-build: 
-	make -C ./src OUT_DIR=$(OUT_DIR) C_FLAGS=$(C_FLAGS)
-	cc $(C_FLAGS) $(OUT_DIR)/main.o $(OUT_DIR)/scanner.o $(OUT_DIR)/parser.o $(OUT_DIR)/ut.o -o dcl
+build: $(OUT_DIR)
+	$(MAKE) -C src OUT_DIR=$(abspath $(OUT_DIR)) C_FLAGS="$(C_FLAGS)"
+	$(CC) $(C_FLAGS) $(OUT_DIR)/main.o $(OUT_DIR)/scanner.o $(OUT_DIR)/parser.o $(OUT_DIR)/ut.o -o dcl
 
+$(OUT_DIR):
+	mkdir -p $(OUT_DIR)
 clean:
 	rm -f $(OUT_DIR)/*.o dcl $(OUT)
 	$(MAKE) -C $(BORRAR_COMENTS) clean
