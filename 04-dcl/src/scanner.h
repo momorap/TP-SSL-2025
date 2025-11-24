@@ -29,6 +29,7 @@ typedef enum
 } TokenType;
 
 typedef int TokenValue; //int porque guardamos solo el tokenvalue de Ints leidos dentro de []
+                        //o el index dentro de la tabla de identificadores
                         // tokenValue = -1 implica no valor
 typedef struct{
     TokenType type;

@@ -17,8 +17,8 @@ static Keyword keywords[] = {
     {NULL, 0}
 };
 
-int tablaIndex = 0;
-// inicializar tabla nodoident
+
+nodoIdent* listaIdent = NULL;
 
 
 static inline bool isNonDigit(const char character)
@@ -79,7 +79,7 @@ bool GetNextToken(Token* const token) {
 
         if(!isKeyword(buf, &token)){
             token->type = TK_IDENT;
-            token->value = insertarEnTabla(buf);
+            token->value = obtenerIndex(buf);
         }
         token->lexeme = strdup(buf);
         return true;
@@ -109,7 +109,7 @@ bool GetNextToken(Token* const token) {
         case ';': token->type = TK_SEMI; token->lexeme = ";"; break;
         default: token->type = LexError; return false;
     }
-   // printf("Se leyo: %s\n", t->lexeme);
+
     return true;
 }
 
@@ -128,7 +128,7 @@ const char* TokenTypeAString(Token token) {
         case TK_UNSIGNED:  return "unsigned";
 
         // Identificadores
-        case TK_IDENT:      return token.lexeme;
+        case TK_IDENT:      return obtenerIdentDeTabla(token.value);
 
         // Numeros
         case TK_NUMBER:    return "NUMBER";
@@ -154,6 +154,57 @@ const char* TokenTypeAString(Token token) {
     }
 }
 
-int insertarEnTabla(char* buf){
+int obtenerIndex(char* buf){
+
+    nodoIdent* actual = listaIdent;
+    nodoIdent* anterior =  NULL;
+    int indexBusqueda = 0;
+
+    while(actual != NULL){
+        if(strcmp(actual->identificador, buf) == 0){
+            return indexBusqueda;
+        }
+        anterior = actual;
+        actual = actual->nextNodo;
+        indexBusqueda++;
+    }
+
+    nodoIdent* nuevoNodo = nuevoNodoIdent(buf);
+
+    if(anterior == NULL){ //primer elemento de lista, mantiene tablaIndex = 0
+        actual = nuevoNodo;
+    } else{
+        anterior->nextNodo = nuevoNodo;
+    }
+
+    return indexBusqueda;
+}
+
+nodoIdent* nuevoNodoIdent(char* buf) {
+    nodoIdent* nuevoNodo = malloc(sizeof(nodoIdent));
+    
+    if (!nuevoNodo) { // verifica si malloc NO exitoso
+        perror("malloc");
+        exit(1);
+    }
+    
+    nuevoNodo->identificador = strdup(buf);
+    nuevoNodo->nextNodo = NULL;
+    return nuevoNodo;
+}
+
+char* obtenerIdentDeTabla(int index){
+    nodoIdent* actual = listaIdent;
+    int i;
+
+    for (i = 0; i < index && actual != NULL; i++){
+        actual = actual->nextNodo;
+    }
+    if(actual == NULL){
+        return "Error, valor de identificador invalido.";
+    } else{
+        return actual->identificador;
+    }
+
 
 }
