@@ -1,36 +1,50 @@
-#include "parser.h"
+#include <stdio.h>
 #include <string.h>
 #include <ctype.h>
 #include <stdlib.h>
-#include "ut.h"
 
-void dcl(){
-    if(error == -1){
-        return;
-    }
+#include "ut.h"
+#include "parser.h"
+
+char * name;
+char out[10000];
+Token token; 
+
+#define ROJO   "\033[31m"
+#define RESET  "\033[0m"
+
+
+static void throwParseError(char* error_msg)
+{
+    fprintf(stderr, ROJO"%s en la declaracion de: %s \n"RESET,error_msg, name);
+}
+
+int dcl(){
     int ns;
-    
+
     for (ns = 0; GetNextToken(&token) && token.type == TK_STAR; ns++);
     
-    dirdcl();
-    
+    int errn = dirdcl();
+    if(errn==-1)
+        return -1;
+
+
     while (ns-- > 0)
         strcat(out, "puntero a ");
+
+
+    return 0;
 }
 
 
-void dirdcl(){
-    if(error == -1){
-        return;
-    }
-    
+int dirdcl(){
     if(token.type == TK_LPAREN){  // (dcl)
     
         dcl();
             
         if(token.type != TK_RPAREN){
-            strcat(outError, "error: falta )");
-            error = -1;
+            throwParseError("error: falta )");
+            return -1;
         }
         
     } else if(token.type == TK_IDENT){ //nombre de variable
@@ -38,8 +52,8 @@ void dirdcl(){
         name = strdup(token.lexeme);
     
     } else{
-        strcat(outError,"error: nombre o (dcl) esperado");
-        error = -1;
+        throwParseError("error: nombre o (dcl) esperado");
+        return -1;
     }
 
     while(GetNextToken(&token) && (token.type == TK_LPAREN || token.type == TK_LBRACK)){ // verifica si es una funcion o un array
@@ -54,9 +68,9 @@ void dirdcl(){
                     break;
                 
                 default:
-                    strcat(outError,"error: falta )");
-                    error = -1;
-                    break;
+                    throwParseError("error: falta )");
+                    return -1;
+                    
                 }
             }
         } else if(GetNextToken(&token)){
@@ -65,7 +79,6 @@ void dirdcl(){
                 const char *n_array;
                 case TK_NUMBER:
                     n_array = token.lexeme;
-                    
                     if(GetNextToken(&token) && token.type == TK_RBRACK){
                         strcat(out, "arreglo de ");
                         strcat(out, n_array);
@@ -78,10 +91,10 @@ void dirdcl(){
                     break;
                 
                 default:
-                    strcat(outError,"error: falta ]"); //probar
-                    error = -1;
-                    break;
+                    throwParseError("error: falta ]");
+                    return -1;
             }
         }
     }
+    return 0;
 }

@@ -3,7 +3,7 @@
 
 #include "scanner.h"
 
-void dcl();
-void dirdcl();
+int dcl();
+int dirdcl();
 
 #endif

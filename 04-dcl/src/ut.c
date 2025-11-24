@@ -1,23 +1,26 @@
 #include <stdio.h>
 #include "ut.h"
 
-char tipoDeDato[100];
-char * name;
-char out[10000];
-char outError[10000];
-int error = 0;
-Token token;
+
+
+extern char * name;
+extern char out[10000];
+extern Token token; 
+
 
 int ut(){
+    char tipoDeDato[100];
+    
     while (GetNextToken(&token))
     {
         strcpy(tipoDeDato, TokenTypeAString(token));
-        out[0] = '\0';
-        dcl();
-        if (error == -1){
-            fprintf(stderr, ROJO"%s en la declaracion de: %s \n"RESET,outError, name);
+        memset(out, 0, 10000);
+
+        int errn = dcl();
+
+        if (errn == -1)
             return -1;
-        }
+
         if (token.type != TK_SEMI){
             fprintf(stderr, ROJO"error: error de sintaxis en la declaracion de: %s \n"RESET, name);
             return -1;
