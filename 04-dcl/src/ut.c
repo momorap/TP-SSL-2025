@@ -27,5 +27,7 @@ int ut(){
         }
     
         printf("%s: %s%s\n", name, out, tipoDeDato);
+        return 0;
     }
+    return 0;
 }
