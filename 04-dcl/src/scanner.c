@@ -17,18 +17,23 @@ static Keyword keywords[] = {
     {NULL, 0}
 };
 
+int tablaIndex = 0;
+// inicializar tabla nodoident
+
+
 static inline bool isNonDigit(const char character)
 {
     return isalpha(character) || character == '_'; 
 }
 
-static bool isKeyword(const char* const buffer, TokenType* const type) // efecto de lado: Asigna el token type
+static bool isKeyword(const char* const buffer, Token* const token) // efecto de lado: Asigna el token type
 {
     for (int i = 0; keywords[i].word != NULL; i++)
     {
         if(strcmp(buffer, keywords[i].word) == 0)
         {
-            *type = keywords[i].type;
+            token->type = keywords[i].type;
+            token->value = -1;
             return true;
         }
     }
@@ -57,11 +62,11 @@ static inline int isNonDigitOrIsDigit(const int character)
 }
 
 bool GetNextToken(Token* const token) {
+    token->value = -1; //default: token no tiene valor
     int character;
     while ((character = getchar()) == ' ' || character == '\t' || character == '\n');
 
     if (character == EOF) {
-        token->value = 0;
         token->type = TK_EOF;
         return false;
     }
@@ -72,9 +77,10 @@ bool GetNextToken(Token* const token) {
     
         readWhile(isNonDigitOrIsDigit, buf, character); 
 
-        if(!isKeyword(buf, &(token->type)))
+        if(!isKeyword(buf, &token)){
             token->type = TK_IDENT;
-
+            token->value = insertarEnTabla(buf);
+        }
         token->lexeme = strdup(buf);
         return true;
     }
@@ -93,6 +99,7 @@ bool GetNextToken(Token* const token) {
     }
 
     /* Operadores y Puntuators */
+
     switch (character) {
         case '(': token->type = TK_LPAREN; token->lexeme = "("; break;
         case ')': token->type = TK_RPAREN; token->lexeme = ")"; break;
@@ -145,4 +152,8 @@ const char* TokenTypeAString(Token token) {
         // Default
         default:           return "UnknownToken";
     }
+}
+
+int insertarEnTabla(char* buf){
+
 }

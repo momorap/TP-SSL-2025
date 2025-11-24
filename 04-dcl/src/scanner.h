@@ -36,6 +36,11 @@ typedef struct{
     const char* lexeme;
 } Token;
 
+typedef struct{
+    char* identificador;
+    nodoIdent* nextNodo;
+} nodoIdent;
+
 bool GetNextToken(Token *t);
 const char* TokenTypeAString(Token token);
 //FILE* SetSource(FILE *);
