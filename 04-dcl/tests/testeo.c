@@ -1,17 +1,3 @@
-int a;
-algo (b)();
-algo c[]();
-akjds (d);
-double (*e()[])(); //hola como estas
-hola ca()[];
-ka hola;
-jijo (((*(a))[]))(); /*como vaaa*/
-int *****coso()();
-float z[10][20][1];
-char hola[10];
-char _234567812345678123456781234567812345678123456781234567812345678; //variable con 64 caracteres
-double asd()();
-long _234567812345678123456781234567812345678123456781234567812345678asdasdaaa;
 // ===============================
 //  Casos simples
 // ===============================
@@ -69,24 +55,24 @@ short (*(*u[3][4])())[];
 double (*e()[])();
 
 // ===============================
-// Identificadores largos (para romper cosas)
+// Identificadores largos (para verificar que se tomen 63 caracteres significativos)
 // ===============================
 char _234567812345678123456781234567812345678123456781234567812345678;
 long _234567812345678123456781234567812345678123456781234567812345678asdasdaaa;
 
 // ===============================
-// Casos inválidos (para que detectes error)
+// Casos con posible typedef
 // ===============================
-algo (b)();          // "algo" no es un tipo
+algo (b)();          // "algo" puede ser un typedef
 algo c[]();          // idem
-akjds (d);           // idem
-hola ca()[];         // idem
-ka hola;             // idem
+akjds (d);           // "akjds" puede ser un typedef
+hola ca()[];         // "hola" puede ser un typedef
+ka hola;             // "ka" puede ser un typedef
 
 // ===============================
 // Combinaciones profundas
 // ===============================
-jijo (((*(a))[]))();  /* no es tipo → debe fallar */
+jijo (((*(a))[]))();  // "jijo" puede ser un typedef
 double (*E()[])();    // válido: función sin parámetros que devuelve puntero a array
 
 // ===============================
@@ -102,4 +88,3 @@ double asd()();
 int *****coso()();
 
 // Fin del archivo
-

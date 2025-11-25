@@ -83,6 +83,9 @@ int dirdcl(){
                         strcat(out, "arreglo de ");
                         strcat(out, n_array);
                         strcat(out, " ");
+                    } else{
+                        throwParseError("error: falta ]");
+                        return -1;
                     }
                     break;
                 

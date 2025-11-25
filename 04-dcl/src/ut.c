@@ -15,8 +15,8 @@ int ut(){
     while (GetNextToken(&token))
     {
         strcpy(tipoDeDato, TokenTypeAString(token));
-        if(identificador(token) == (-1) ){
-             fprintf(stderr, ROJO" error: se esperaba un idenfiticador valido  \n"RESET );
+        if (identificador(token) == (-1) ){
+             fprintf(stderr, ROJO"error: se esperaba un idenfiticador valido  \n"RESET );
             return -1;
         }
         memset(out, 0, 10000);
@@ -33,7 +33,7 @@ int ut(){
     
         printf("%s: %s%s\n", name, out, tipoDeDato);
     }
-    if(token.type !=  TK_EOF){
+    if (token.type !=  TK_EOF){
         fprintf(stderr, ROJO" error: se esperaba un idenfiticador valido  \n"RESET );
     }
     return 0;
