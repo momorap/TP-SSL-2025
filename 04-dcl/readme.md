@@ -137,6 +137,8 @@ $ make testParser
 
 ### Consideraciones del trabajo:
 - Al obtener tokens de identificadores o numerales, se toma como máximo los primeros 63 caracteres significativos de estos, de tener más caracteres estos son truncados.
+  
+- El valor de tokens se trabaja como un int. El valor -1 representa un valor nulo usado para tokens de operadores o palabras claves, mientras que un valor entero representa un valor numerico en el caso de un token de tipo TK_NUMBER o el index correspondiente en la tabla de identificadores para un token de tipo TK_IDENT.
 
 - Se utiliza un archivo de testeo llamado "testeo.c" el cual se puede modificar; o también, se puede modificar el path del test a usar en el makefile.
 

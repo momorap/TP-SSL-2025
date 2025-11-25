@@ -172,7 +172,7 @@ int obtenerIndex(char* buf){
     nodoIdent* nuevoNodo = nuevoNodoIdent(buf);
 
     if(anterior == NULL){ //primer elemento de lista, mantiene tablaIndex = 0
-        actual = nuevoNodo;
+        listaIdent = nuevoNodo;
     } else{
         anterior->nextNodo = nuevoNodo;
     }
