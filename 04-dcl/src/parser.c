@@ -98,3 +98,21 @@ int dirdcl(){
     }
     return 0;
 }
+
+int identificador(Token t) {
+    switch(t.type) {
+        case TK_INT:
+        case TK_CHAR:
+        case TK_VOID:
+        case TK_FLOAT:
+        case TK_DOUBLE:
+        case TK_SHORT:
+        case TK_LONG:
+        case TK_SIGNED:
+        case TK_UNSIGNED:
+        case TK_IDENT:
+            return 0;
+        default:
+            return -1;
+    }
+}

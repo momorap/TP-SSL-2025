@@ -5,5 +5,5 @@
 
 int dcl();
 int dirdcl();
-
+int identificador(Token t);
 #endif
