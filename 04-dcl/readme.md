@@ -2,8 +2,9 @@
 
 ## Consigna
 
-El objetivo del trabajo es construir un analizador léxico (scanner) capaz de detectar y categorizar correctamente tokens que lea en declaraciones del lenguaje C.
-El scanner trabaja sobre el nivel léxico, identificando y separando los lexemas/tokens necesarios para el análisis posterior.
+El objetivo del trabajo es construir un analizador léxico (scanner) y un analizador sintáctico (parser) capaces de interpretar declaraciones del lenguaje C, para luego, haciendo uso de los mismos, traducirlas a Lenguaje Natural como se ejemplifica en el libro "El Lenguaje de programación C" de Kernighan & Ritchie en la sección 5.12 "Declaraciones complicadas".
+
+> El scanner debe poder detectar y categorizar correctamente tokens al leer declaraciones en lenguaje C. El parser debe tomar esos tokens generados por el scanner y verificar que cumplan con las reglas gramaticales establecidas en el LF especificado.
 
 ## Aclaraciones de consigna
 Para simplificar el trabajo, las especificaciones e implementación del scanner no tendran en cuenta los siguientes aspectos del lenguaje C:
@@ -57,7 +58,29 @@ M = (Q, q₀, Σᵢ,  T) [4-upla]
 
 
 #### Lenguaje natural
+Gramaticalmente nosotros tomaremos:
 
+- Un identificador válido cuando comienza con una letra (mayúscula o minúsucula) o un guón bajo (_) y es seguido por más letras, guiones bajos o números.
+
+- Un dígito cuando es un número o varios.
+
+- Un operador cuando es un corchete izquierdo ([), un corchete derecho (]), un paréntesis izquierdo (() un paréntesis derecho ()), o un asterísco (*).
+
+- Un punctuator si es un punto y coma (;).
+
+Para el funcionamiento del parser se hizo lo siguiente:
+
+- Al leer un asterísco se pone "puntero a"
+
+- Si se lee un tipo de dato y luego no hay un identificador, se lanza un error que dice "error: nombre o (dcl) esperado en la declaración de: 'nombre del identificador'"
+- Al leer un paréntesis izquierdo:
+  - Si luego se lee un paréntesis derecho se pone "funcion que regresa"
+  - Si no ocurre lo anterior o si luego se lee un declarador pero falta un paréntesis derecho, se lanza un error que dice "error: falta ) en la declaración de: 'nombre del identificador'"
+
+- Al leer un corchete izquierdo:
+  - Si se lee un número seguido de un corchete derecho se pone "arreglo de 'número' "
+  - Si se lee un corchete derecho se pone "arreglo de"
+  - Si no ocurre ningna de las anteriores e lanza un error que dice "error: falta ] en la declaración de: 'nombre del identificador'"
 
 #### RegEx
 ```regex
